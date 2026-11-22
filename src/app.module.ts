@@ -2,6 +2,12 @@ import { Module } from '@nestjs/common';
 import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
+import { CarsModule } from './cars/cars.module.js';
+import { PrismaModule } from './prisma/prisma.module.js';
+import { ConfigModule } from '@nestjs/config';
+import { UsersModule } from './users/users.module.js';
+import { AuthModule } from './auth/auth.module.js';
+import { AuthenticationModule } from '@nestjs/authentication';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -15,8 +21,18 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
       serviceId: 'funch-assignment-backend',
     }),
+    ConfigModule.forRoot({
+      isGlobal: true,
+    }),
+    AuthenticationModule.forRoot({
+      globalGuard: false,
+    }),
+    CarsModule,
+    PrismaModule,
+    UsersModule,
+    AuthModule
   ],
   controllers: [AppController],
   providers: [AppService],
 })
-export class AppModule {}
+export class AppModule { }
