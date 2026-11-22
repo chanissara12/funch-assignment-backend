@@ -5,18 +5,64 @@
 
 generator client {
   provider = "prisma-client"
-  output   = "../generated/prisma"
+  output   = "../src/generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
 }
 
-model Cars {
-  id Int   @id @default(autoincrement())
+model Users {
+  id Int @id @default(autoincrement())
   name String
-  hr_rent_rate Float
-  day_rent_rate Float
+  email String
+  password String
+  role String @default("user")
+  carRentHistory CarRentHistory[]
+}
+
+model Cars {
+  id Int @id @default(autoincrement())
+  name String
+  per_hr_rent_rate Float
+  per_day_rent_rate Float
+  img_src String
+  country_id String
+  brand_id String
   create_at DateTime @default(now())
-  update_at DateTime
+  update_at DateTime?
+
+  carRentHistory CarRentHistory[]
+  country Country @relation(fields: [country_id], references: [id])
+  brand Brand @relation(fields: [brand_id], references: [id])
+}
+
+model CarRentHistory {
+  id Int @id @default(autoincrement())
+  car_id Int
+  user_id Int
+  start_date DateTime
+  due_date DateTime
+  hr Int
+  day Int
+  price Float
+  rent_at DateTime @default(now())
+  is_approve Boolean
+
+  cars Cars @relation(fields: [car_id], references: [id])
+  users Users @relation(fields: [user_id], references: [id])
+}
+
+model Country {
+  id String @id
+  name String
+
+  cars Cars[]
+}
+
+model Brand {
+  id String @id
+  name String
+
+  cars Cars[]
 }
