@@ -7,6 +7,13 @@ async function bootstrap() {
     instrument: ObserveInstrument,
   });
   app.use(cookieParser())
+
+  app.enableCors({
+    origin: 'http://localhost:3000',
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    credentials: true,
+  });
+  
   await app.listen(process.env.PORT ?? 8000);
 }
 await bootstrap();

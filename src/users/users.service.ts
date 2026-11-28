@@ -15,13 +15,13 @@ export class UsersService {
     return this.prisma.users.create({ data })
   }
 
-  // findAll() {
-  //   return `This action returns all users`;
-  // }
+  findAll() {
+    return this.prisma.users.findMany();
+  }
 
-  // findOne(id: number) {
-  //   return `This action returns a #${id} user`;
-  // }
+  findOne(where: Prisma.UsersWhereUniqueInput) {
+    return this.prisma.users.findUnique({ where });
+  }
 
   // async findByUsername(where: Prisma.UsersWhereInput) {
   //   return this.prisma.users.findFirst({ where })
