@@ -399,9 +399,10 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   Users: 'Users',
   Cars: 'Cars',
-  CarRentHistory: 'CarRentHistory',
-  Country: 'Country',
-  Brand: 'Brand'
+  CarRentApproval: 'CarRentApproval',
+  Countries: 'Countries',
+  Brands: 'Brands',
+  ApproveStatus: 'ApproveStatus'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -417,7 +418,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "users" | "cars" | "carRentHistory" | "country" | "brand"
+    modelProps: "users" | "cars" | "carRentApproval" | "countries" | "brands" | "approveStatus"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -569,225 +570,299 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    CarRentHistory: {
-      payload: Prisma.$CarRentHistoryPayload<ExtArgs>
-      fields: Prisma.CarRentHistoryFieldRefs
+    CarRentApproval: {
+      payload: Prisma.$CarRentApprovalPayload<ExtArgs>
+      fields: Prisma.CarRentApprovalFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.CarRentHistoryFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CarRentHistoryPayload> | null
+          args: Prisma.CarRentApprovalFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CarRentApprovalPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.CarRentHistoryFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CarRentHistoryPayload>
+          args: Prisma.CarRentApprovalFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CarRentApprovalPayload>
         }
         findFirst: {
-          args: Prisma.CarRentHistoryFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CarRentHistoryPayload> | null
+          args: Prisma.CarRentApprovalFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CarRentApprovalPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.CarRentHistoryFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CarRentHistoryPayload>
+          args: Prisma.CarRentApprovalFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CarRentApprovalPayload>
         }
         findMany: {
-          args: Prisma.CarRentHistoryFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CarRentHistoryPayload>[]
+          args: Prisma.CarRentApprovalFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CarRentApprovalPayload>[]
         }
         create: {
-          args: Prisma.CarRentHistoryCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CarRentHistoryPayload>
+          args: Prisma.CarRentApprovalCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CarRentApprovalPayload>
         }
         createMany: {
-          args: Prisma.CarRentHistoryCreateManyArgs<ExtArgs>
+          args: Prisma.CarRentApprovalCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.CarRentHistoryCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CarRentHistoryPayload>[]
+          args: Prisma.CarRentApprovalCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CarRentApprovalPayload>[]
         }
         delete: {
-          args: Prisma.CarRentHistoryDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CarRentHistoryPayload>
+          args: Prisma.CarRentApprovalDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CarRentApprovalPayload>
         }
         update: {
-          args: Prisma.CarRentHistoryUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CarRentHistoryPayload>
+          args: Prisma.CarRentApprovalUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CarRentApprovalPayload>
         }
         deleteMany: {
-          args: Prisma.CarRentHistoryDeleteManyArgs<ExtArgs>
+          args: Prisma.CarRentApprovalDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.CarRentHistoryUpdateManyArgs<ExtArgs>
+          args: Prisma.CarRentApprovalUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.CarRentHistoryUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CarRentHistoryPayload>[]
+          args: Prisma.CarRentApprovalUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CarRentApprovalPayload>[]
         }
         upsert: {
-          args: Prisma.CarRentHistoryUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CarRentHistoryPayload>
+          args: Prisma.CarRentApprovalUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CarRentApprovalPayload>
         }
         aggregate: {
-          args: Prisma.CarRentHistoryAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateCarRentHistory>
+          args: Prisma.CarRentApprovalAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCarRentApproval>
         }
         groupBy: {
-          args: Prisma.CarRentHistoryGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.CarRentHistoryGroupByOutputType>[]
+          args: Prisma.CarRentApprovalGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CarRentApprovalGroupByOutputType>[]
         }
         count: {
-          args: Prisma.CarRentHistoryCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.CarRentHistoryCountAggregateOutputType> | number
+          args: Prisma.CarRentApprovalCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CarRentApprovalCountAggregateOutputType> | number
         }
       }
     }
-    Country: {
-      payload: Prisma.$CountryPayload<ExtArgs>
-      fields: Prisma.CountryFieldRefs
+    Countries: {
+      payload: Prisma.$CountriesPayload<ExtArgs>
+      fields: Prisma.CountriesFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.CountryFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CountryPayload> | null
+          args: Prisma.CountriesFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CountriesPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.CountryFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CountryPayload>
+          args: Prisma.CountriesFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CountriesPayload>
         }
         findFirst: {
-          args: Prisma.CountryFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CountryPayload> | null
+          args: Prisma.CountriesFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CountriesPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.CountryFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CountryPayload>
+          args: Prisma.CountriesFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CountriesPayload>
         }
         findMany: {
-          args: Prisma.CountryFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CountryPayload>[]
+          args: Prisma.CountriesFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CountriesPayload>[]
         }
         create: {
-          args: Prisma.CountryCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CountryPayload>
+          args: Prisma.CountriesCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CountriesPayload>
         }
         createMany: {
-          args: Prisma.CountryCreateManyArgs<ExtArgs>
+          args: Prisma.CountriesCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.CountryCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CountryPayload>[]
+          args: Prisma.CountriesCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CountriesPayload>[]
         }
         delete: {
-          args: Prisma.CountryDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CountryPayload>
+          args: Prisma.CountriesDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CountriesPayload>
         }
         update: {
-          args: Prisma.CountryUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CountryPayload>
+          args: Prisma.CountriesUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CountriesPayload>
         }
         deleteMany: {
-          args: Prisma.CountryDeleteManyArgs<ExtArgs>
+          args: Prisma.CountriesDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.CountryUpdateManyArgs<ExtArgs>
+          args: Prisma.CountriesUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.CountryUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CountryPayload>[]
+          args: Prisma.CountriesUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CountriesPayload>[]
         }
         upsert: {
-          args: Prisma.CountryUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CountryPayload>
+          args: Prisma.CountriesUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CountriesPayload>
         }
         aggregate: {
-          args: Prisma.CountryAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateCountry>
+          args: Prisma.CountriesAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCountries>
         }
         groupBy: {
-          args: Prisma.CountryGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.CountryGroupByOutputType>[]
+          args: Prisma.CountriesGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CountriesGroupByOutputType>[]
         }
         count: {
-          args: Prisma.CountryCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.CountryCountAggregateOutputType> | number
+          args: Prisma.CountriesCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CountriesCountAggregateOutputType> | number
         }
       }
     }
-    Brand: {
-      payload: Prisma.$BrandPayload<ExtArgs>
-      fields: Prisma.BrandFieldRefs
+    Brands: {
+      payload: Prisma.$BrandsPayload<ExtArgs>
+      fields: Prisma.BrandsFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.BrandFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BrandPayload> | null
+          args: Prisma.BrandsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BrandsPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.BrandFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BrandPayload>
+          args: Prisma.BrandsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BrandsPayload>
         }
         findFirst: {
-          args: Prisma.BrandFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BrandPayload> | null
+          args: Prisma.BrandsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BrandsPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.BrandFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BrandPayload>
+          args: Prisma.BrandsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BrandsPayload>
         }
         findMany: {
-          args: Prisma.BrandFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BrandPayload>[]
+          args: Prisma.BrandsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BrandsPayload>[]
         }
         create: {
-          args: Prisma.BrandCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BrandPayload>
+          args: Prisma.BrandsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BrandsPayload>
         }
         createMany: {
-          args: Prisma.BrandCreateManyArgs<ExtArgs>
+          args: Prisma.BrandsCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.BrandCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BrandPayload>[]
+          args: Prisma.BrandsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BrandsPayload>[]
         }
         delete: {
-          args: Prisma.BrandDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BrandPayload>
+          args: Prisma.BrandsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BrandsPayload>
         }
         update: {
-          args: Prisma.BrandUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BrandPayload>
+          args: Prisma.BrandsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BrandsPayload>
         }
         deleteMany: {
-          args: Prisma.BrandDeleteManyArgs<ExtArgs>
+          args: Prisma.BrandsDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.BrandUpdateManyArgs<ExtArgs>
+          args: Prisma.BrandsUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.BrandUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BrandPayload>[]
+          args: Prisma.BrandsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BrandsPayload>[]
         }
         upsert: {
-          args: Prisma.BrandUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BrandPayload>
+          args: Prisma.BrandsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BrandsPayload>
         }
         aggregate: {
-          args: Prisma.BrandAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateBrand>
+          args: Prisma.BrandsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBrands>
         }
         groupBy: {
-          args: Prisma.BrandGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.BrandGroupByOutputType>[]
+          args: Prisma.BrandsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BrandsGroupByOutputType>[]
         }
         count: {
-          args: Prisma.BrandCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.BrandCountAggregateOutputType> | number
+          args: Prisma.BrandsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BrandsCountAggregateOutputType> | number
+        }
+      }
+    }
+    ApproveStatus: {
+      payload: Prisma.$ApproveStatusPayload<ExtArgs>
+      fields: Prisma.ApproveStatusFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ApproveStatusFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApproveStatusPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ApproveStatusFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApproveStatusPayload>
+        }
+        findFirst: {
+          args: Prisma.ApproveStatusFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApproveStatusPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ApproveStatusFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApproveStatusPayload>
+        }
+        findMany: {
+          args: Prisma.ApproveStatusFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApproveStatusPayload>[]
+        }
+        create: {
+          args: Prisma.ApproveStatusCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApproveStatusPayload>
+        }
+        createMany: {
+          args: Prisma.ApproveStatusCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ApproveStatusCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApproveStatusPayload>[]
+        }
+        delete: {
+          args: Prisma.ApproveStatusDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApproveStatusPayload>
+        }
+        update: {
+          args: Prisma.ApproveStatusUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApproveStatusPayload>
+        }
+        deleteMany: {
+          args: Prisma.ApproveStatusDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ApproveStatusUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ApproveStatusUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApproveStatusPayload>[]
+        }
+        upsert: {
+          args: Prisma.ApproveStatusUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApproveStatusPayload>
+        }
+        aggregate: {
+          args: Prisma.ApproveStatusAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateApproveStatus>
+        }
+        groupBy: {
+          args: Prisma.ApproveStatusGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ApproveStatusGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ApproveStatusCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ApproveStatusCountAggregateOutputType> | number
         }
       }
     }
@@ -844,48 +919,56 @@ export type UsersScalarFieldEnum = (typeof UsersScalarFieldEnum)[keyof typeof Us
 export const CarsScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  per_hr_rent_rate: 'per_hr_rent_rate',
-  per_day_rent_rate: 'per_day_rent_rate',
-  img_src: 'img_src',
-  country_id: 'country_id',
-  brand_id: 'brand_id',
-  create_at: 'create_at',
-  update_at: 'update_at'
+  perHourRentRate: 'perHourRentRate',
+  perDayRentRate: 'perDayRentRate',
+  imgSrc: 'imgSrc',
+  countryId: 'countryId',
+  brandId: 'brandId',
+  createAt: 'createAt',
+  updateAt: 'updateAt'
 } as const
 
 export type CarsScalarFieldEnum = (typeof CarsScalarFieldEnum)[keyof typeof CarsScalarFieldEnum]
 
 
-export const CarRentHistoryScalarFieldEnum = {
+export const CarRentApprovalScalarFieldEnum = {
   id: 'id',
-  car_id: 'car_id',
-  user_id: 'user_id',
-  start_date: 'start_date',
-  due_date: 'due_date',
-  hr: 'hr',
+  carId: 'carId',
+  userId: 'userId',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  hour: 'hour',
   day: 'day',
   price: 'price',
-  rent_at: 'rent_at',
-  is_approve: 'is_approve'
+  rentAt: 'rentAt',
+  approveStatusId: 'approveStatusId'
 } as const
 
-export type CarRentHistoryScalarFieldEnum = (typeof CarRentHistoryScalarFieldEnum)[keyof typeof CarRentHistoryScalarFieldEnum]
+export type CarRentApprovalScalarFieldEnum = (typeof CarRentApprovalScalarFieldEnum)[keyof typeof CarRentApprovalScalarFieldEnum]
 
 
-export const CountryScalarFieldEnum = {
+export const CountriesScalarFieldEnum = {
   id: 'id',
   name: 'name'
 } as const
 
-export type CountryScalarFieldEnum = (typeof CountryScalarFieldEnum)[keyof typeof CountryScalarFieldEnum]
+export type CountriesScalarFieldEnum = (typeof CountriesScalarFieldEnum)[keyof typeof CountriesScalarFieldEnum]
 
 
-export const BrandScalarFieldEnum = {
+export const BrandsScalarFieldEnum = {
   id: 'id',
   name: 'name'
 } as const
 
-export type BrandScalarFieldEnum = (typeof BrandScalarFieldEnum)[keyof typeof BrandScalarFieldEnum]
+export type BrandsScalarFieldEnum = (typeof BrandsScalarFieldEnum)[keyof typeof BrandsScalarFieldEnum]
+
+
+export const ApproveStatusScalarFieldEnum = {
+  id: 'id',
+  name: 'name'
+} as const
+
+export type ApproveStatusScalarFieldEnum = (typeof ApproveStatusScalarFieldEnum)[keyof typeof ApproveStatusScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -971,13 +1054,6 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'DateTime[]'
  */
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
-    
-
-
-/**
- * Reference to a field of type 'Boolean'
- */
-export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 /**
@@ -1133,9 +1209,10 @@ export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaC
 export type GlobalOmitConfig = {
   users?: Prisma.UsersOmit
   cars?: Prisma.CarsOmit
-  carRentHistory?: Prisma.CarRentHistoryOmit
-  country?: Prisma.CountryOmit
-  brand?: Prisma.BrandOmit
+  carRentApproval?: Prisma.CarRentApprovalOmit
+  countries?: Prisma.CountriesOmit
+  brands?: Prisma.BrandsOmit
+  approveStatus?: Prisma.ApproveStatusOmit
 }
 
 /* Types for Logging */

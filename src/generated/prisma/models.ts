@@ -10,7 +10,8 @@
  */
 export type * from './models/Users.js'
 export type * from './models/Cars.js'
-export type * from './models/CarRentHistory.js'
-export type * from './models/Country.js'
-export type * from './models/Brand.js'
+export type * from './models/CarRentApproval.js'
+export type * from './models/Countries.js'
+export type * from './models/Brands.js'
+export type * from './models/ApproveStatus.js'
 export type * from './commonInputTypes.js'

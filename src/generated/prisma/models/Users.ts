@@ -216,7 +216,7 @@ export type UsersWhereInput = {
   email?: Prisma.StringFilter<"Users"> | string
   password?: Prisma.StringFilter<"Users"> | string
   role?: Prisma.StringFilter<"Users"> | string
-  carRentHistory?: Prisma.CarRentHistoryListRelationFilter
+  carRentApproval?: Prisma.CarRentApprovalListRelationFilter
 }
 
 export type UsersOrderByWithRelationInput = {
@@ -225,7 +225,7 @@ export type UsersOrderByWithRelationInput = {
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
   role?: Prisma.SortOrder
-  carRentHistory?: Prisma.CarRentHistoryOrderByRelationAggregateInput
+  carRentApproval?: Prisma.CarRentApprovalOrderByRelationAggregateInput
 }
 
 export type UsersWhereUniqueInput = Prisma.AtLeast<{
@@ -237,7 +237,7 @@ export type UsersWhereUniqueInput = Prisma.AtLeast<{
   email?: Prisma.StringFilter<"Users"> | string
   password?: Prisma.StringFilter<"Users"> | string
   role?: Prisma.StringFilter<"Users"> | string
-  carRentHistory?: Prisma.CarRentHistoryListRelationFilter
+  carRentApproval?: Prisma.CarRentApprovalListRelationFilter
 }, "id">
 
 export type UsersOrderByWithAggregationInput = {
@@ -269,7 +269,7 @@ export type UsersCreateInput = {
   email: string
   password: string
   role?: string
-  carRentHistory?: Prisma.CarRentHistoryCreateNestedManyWithoutUsersInput
+  carRentApproval?: Prisma.CarRentApprovalCreateNestedManyWithoutUsersInput
 }
 
 export type UsersUncheckedCreateInput = {
@@ -278,7 +278,7 @@ export type UsersUncheckedCreateInput = {
   email: string
   password: string
   role?: string
-  carRentHistory?: Prisma.CarRentHistoryUncheckedCreateNestedManyWithoutUsersInput
+  carRentApproval?: Prisma.CarRentApprovalUncheckedCreateNestedManyWithoutUsersInput
 }
 
 export type UsersUpdateInput = {
@@ -286,7 +286,7 @@ export type UsersUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.StringFieldUpdateOperationsInput | string
-  carRentHistory?: Prisma.CarRentHistoryUpdateManyWithoutUsersNestedInput
+  carRentApproval?: Prisma.CarRentApprovalUpdateManyWithoutUsersNestedInput
 }
 
 export type UsersUncheckedUpdateInput = {
@@ -295,7 +295,7 @@ export type UsersUncheckedUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.StringFieldUpdateOperationsInput | string
-  carRentHistory?: Prisma.CarRentHistoryUncheckedUpdateManyWithoutUsersNestedInput
+  carRentApproval?: Prisma.CarRentApprovalUncheckedUpdateManyWithoutUsersNestedInput
 }
 
 export type UsersCreateManyInput = {
@@ -370,28 +370,28 @@ export type IntFieldUpdateOperationsInput = {
   divide?: number
 }
 
-export type UsersCreateNestedOneWithoutCarRentHistoryInput = {
-  create?: Prisma.XOR<Prisma.UsersCreateWithoutCarRentHistoryInput, Prisma.UsersUncheckedCreateWithoutCarRentHistoryInput>
-  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutCarRentHistoryInput
+export type UsersCreateNestedOneWithoutCarRentApprovalInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutCarRentApprovalInput, Prisma.UsersUncheckedCreateWithoutCarRentApprovalInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutCarRentApprovalInput
   connect?: Prisma.UsersWhereUniqueInput
 }
 
-export type UsersUpdateOneRequiredWithoutCarRentHistoryNestedInput = {
-  create?: Prisma.XOR<Prisma.UsersCreateWithoutCarRentHistoryInput, Prisma.UsersUncheckedCreateWithoutCarRentHistoryInput>
-  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutCarRentHistoryInput
-  upsert?: Prisma.UsersUpsertWithoutCarRentHistoryInput
+export type UsersUpdateOneRequiredWithoutCarRentApprovalNestedInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutCarRentApprovalInput, Prisma.UsersUncheckedCreateWithoutCarRentApprovalInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutCarRentApprovalInput
+  upsert?: Prisma.UsersUpsertWithoutCarRentApprovalInput
   connect?: Prisma.UsersWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UsersUpdateToOneWithWhereWithoutCarRentHistoryInput, Prisma.UsersUpdateWithoutCarRentHistoryInput>, Prisma.UsersUncheckedUpdateWithoutCarRentHistoryInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UsersUpdateToOneWithWhereWithoutCarRentApprovalInput, Prisma.UsersUpdateWithoutCarRentApprovalInput>, Prisma.UsersUncheckedUpdateWithoutCarRentApprovalInput>
 }
 
-export type UsersCreateWithoutCarRentHistoryInput = {
+export type UsersCreateWithoutCarRentApprovalInput = {
   name: string
   email: string
   password: string
   role?: string
 }
 
-export type UsersUncheckedCreateWithoutCarRentHistoryInput = {
+export type UsersUncheckedCreateWithoutCarRentApprovalInput = {
   id?: number
   name: string
   email: string
@@ -399,30 +399,30 @@ export type UsersUncheckedCreateWithoutCarRentHistoryInput = {
   role?: string
 }
 
-export type UsersCreateOrConnectWithoutCarRentHistoryInput = {
+export type UsersCreateOrConnectWithoutCarRentApprovalInput = {
   where: Prisma.UsersWhereUniqueInput
-  create: Prisma.XOR<Prisma.UsersCreateWithoutCarRentHistoryInput, Prisma.UsersUncheckedCreateWithoutCarRentHistoryInput>
+  create: Prisma.XOR<Prisma.UsersCreateWithoutCarRentApprovalInput, Prisma.UsersUncheckedCreateWithoutCarRentApprovalInput>
 }
 
-export type UsersUpsertWithoutCarRentHistoryInput = {
-  update: Prisma.XOR<Prisma.UsersUpdateWithoutCarRentHistoryInput, Prisma.UsersUncheckedUpdateWithoutCarRentHistoryInput>
-  create: Prisma.XOR<Prisma.UsersCreateWithoutCarRentHistoryInput, Prisma.UsersUncheckedCreateWithoutCarRentHistoryInput>
+export type UsersUpsertWithoutCarRentApprovalInput = {
+  update: Prisma.XOR<Prisma.UsersUpdateWithoutCarRentApprovalInput, Prisma.UsersUncheckedUpdateWithoutCarRentApprovalInput>
+  create: Prisma.XOR<Prisma.UsersCreateWithoutCarRentApprovalInput, Prisma.UsersUncheckedCreateWithoutCarRentApprovalInput>
   where?: Prisma.UsersWhereInput
 }
 
-export type UsersUpdateToOneWithWhereWithoutCarRentHistoryInput = {
+export type UsersUpdateToOneWithWhereWithoutCarRentApprovalInput = {
   where?: Prisma.UsersWhereInput
-  data: Prisma.XOR<Prisma.UsersUpdateWithoutCarRentHistoryInput, Prisma.UsersUncheckedUpdateWithoutCarRentHistoryInput>
+  data: Prisma.XOR<Prisma.UsersUpdateWithoutCarRentApprovalInput, Prisma.UsersUncheckedUpdateWithoutCarRentApprovalInput>
 }
 
-export type UsersUpdateWithoutCarRentHistoryInput = {
+export type UsersUpdateWithoutCarRentApprovalInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
-export type UsersUncheckedUpdateWithoutCarRentHistoryInput = {
+export type UsersUncheckedUpdateWithoutCarRentApprovalInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -436,11 +436,11 @@ export type UsersUncheckedUpdateWithoutCarRentHistoryInput = {
  */
 
 export type UsersCountOutputType = {
-  carRentHistory: number
+  carRentApproval: number
 }
 
 export type UsersCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  carRentHistory?: boolean | UsersCountOutputTypeCountCarRentHistoryArgs
+  carRentApproval?: boolean | UsersCountOutputTypeCountCarRentApprovalArgs
 }
 
 /**
@@ -456,8 +456,8 @@ export type UsersCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extens
 /**
  * UsersCountOutputType without action
  */
-export type UsersCountOutputTypeCountCarRentHistoryArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.CarRentHistoryWhereInput
+export type UsersCountOutputTypeCountCarRentApprovalArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CarRentApprovalWhereInput
 }
 
 
@@ -467,7 +467,7 @@ export type UsersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   email?: boolean
   password?: boolean
   role?: boolean
-  carRentHistory?: boolean | Prisma.Users$carRentHistoryArgs<ExtArgs>
+  carRentApproval?: boolean | Prisma.Users$carRentApprovalArgs<ExtArgs>
   _count?: boolean | Prisma.UsersCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["users"]>
 
@@ -497,7 +497,7 @@ export type UsersSelectScalar = {
 
 export type UsersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "password" | "role", ExtArgs["result"]["users"]>
 export type UsersInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  carRentHistory?: boolean | Prisma.Users$carRentHistoryArgs<ExtArgs>
+  carRentApproval?: boolean | Prisma.Users$carRentApprovalArgs<ExtArgs>
   _count?: boolean | Prisma.UsersCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UsersIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -506,7 +506,7 @@ export type UsersIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
 export type $UsersPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Users"
   objects: {
-    carRentHistory: Prisma.$CarRentHistoryPayload<ExtArgs>[]
+    carRentApproval: Prisma.$CarRentApprovalPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -908,7 +908,7 @@ readonly fields: UsersFieldRefs;
  */
 export interface Prisma__UsersClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  carRentHistory<T extends Prisma.Users$carRentHistoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$carRentHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CarRentHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  carRentApproval<T extends Prisma.Users$carRentApprovalArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$carRentApprovalArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CarRentApprovalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1336,27 +1336,27 @@ export type UsersDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 /**
- * Users.carRentHistory
+ * Users.carRentApproval
  */
-export type Users$carRentHistoryArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Users$carRentApprovalArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the CarRentHistory
+   * Select specific fields to fetch from the CarRentApproval
    */
-  select?: Prisma.CarRentHistorySelect<ExtArgs> | null
+  select?: Prisma.CarRentApprovalSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the CarRentHistory
+   * Omit specific fields from the CarRentApproval
    */
-  omit?: Prisma.CarRentHistoryOmit<ExtArgs> | null
+  omit?: Prisma.CarRentApprovalOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.CarRentHistoryInclude<ExtArgs> | null
-  where?: Prisma.CarRentHistoryWhereInput
-  orderBy?: Prisma.CarRentHistoryOrderByWithRelationInput | Prisma.CarRentHistoryOrderByWithRelationInput[]
-  cursor?: Prisma.CarRentHistoryWhereUniqueInput
+  include?: Prisma.CarRentApprovalInclude<ExtArgs> | null
+  where?: Prisma.CarRentApprovalWhereInput
+  orderBy?: Prisma.CarRentApprovalOrderByWithRelationInput | Prisma.CarRentApprovalOrderByWithRelationInput[]
+  cursor?: Prisma.CarRentApprovalWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.CarRentHistoryScalarFieldEnum | Prisma.CarRentHistoryScalarFieldEnum[]
+  distinct?: Prisma.CarRentApprovalScalarFieldEnum | Prisma.CarRentApprovalScalarFieldEnum[]
 }
 
 /**

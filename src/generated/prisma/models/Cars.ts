@@ -28,100 +28,100 @@ export type AggregateCars = {
 
 export type CarsAvgAggregateOutputType = {
   id: number | null
-  per_hr_rent_rate: number | null
-  per_day_rent_rate: number | null
+  perHourRentRate: number | null
+  perDayRentRate: number | null
 }
 
 export type CarsSumAggregateOutputType = {
   id: number | null
-  per_hr_rent_rate: number | null
-  per_day_rent_rate: number | null
+  perHourRentRate: number | null
+  perDayRentRate: number | null
 }
 
 export type CarsMinAggregateOutputType = {
   id: number | null
   name: string | null
-  per_hr_rent_rate: number | null
-  per_day_rent_rate: number | null
-  img_src: string | null
-  country_id: string | null
-  brand_id: string | null
-  create_at: Date | null
-  update_at: Date | null
+  perHourRentRate: number | null
+  perDayRentRate: number | null
+  imgSrc: string | null
+  countryId: string | null
+  brandId: string | null
+  createAt: Date | null
+  updateAt: Date | null
 }
 
 export type CarsMaxAggregateOutputType = {
   id: number | null
   name: string | null
-  per_hr_rent_rate: number | null
-  per_day_rent_rate: number | null
-  img_src: string | null
-  country_id: string | null
-  brand_id: string | null
-  create_at: Date | null
-  update_at: Date | null
+  perHourRentRate: number | null
+  perDayRentRate: number | null
+  imgSrc: string | null
+  countryId: string | null
+  brandId: string | null
+  createAt: Date | null
+  updateAt: Date | null
 }
 
 export type CarsCountAggregateOutputType = {
   id: number
   name: number
-  per_hr_rent_rate: number
-  per_day_rent_rate: number
-  img_src: number
-  country_id: number
-  brand_id: number
-  create_at: number
-  update_at: number
+  perHourRentRate: number
+  perDayRentRate: number
+  imgSrc: number
+  countryId: number
+  brandId: number
+  createAt: number
+  updateAt: number
   _all: number
 }
 
 
 export type CarsAvgAggregateInputType = {
   id?: true
-  per_hr_rent_rate?: true
-  per_day_rent_rate?: true
+  perHourRentRate?: true
+  perDayRentRate?: true
 }
 
 export type CarsSumAggregateInputType = {
   id?: true
-  per_hr_rent_rate?: true
-  per_day_rent_rate?: true
+  perHourRentRate?: true
+  perDayRentRate?: true
 }
 
 export type CarsMinAggregateInputType = {
   id?: true
   name?: true
-  per_hr_rent_rate?: true
-  per_day_rent_rate?: true
-  img_src?: true
-  country_id?: true
-  brand_id?: true
-  create_at?: true
-  update_at?: true
+  perHourRentRate?: true
+  perDayRentRate?: true
+  imgSrc?: true
+  countryId?: true
+  brandId?: true
+  createAt?: true
+  updateAt?: true
 }
 
 export type CarsMaxAggregateInputType = {
   id?: true
   name?: true
-  per_hr_rent_rate?: true
-  per_day_rent_rate?: true
-  img_src?: true
-  country_id?: true
-  brand_id?: true
-  create_at?: true
-  update_at?: true
+  perHourRentRate?: true
+  perDayRentRate?: true
+  imgSrc?: true
+  countryId?: true
+  brandId?: true
+  createAt?: true
+  updateAt?: true
 }
 
 export type CarsCountAggregateInputType = {
   id?: true
   name?: true
-  per_hr_rent_rate?: true
-  per_day_rent_rate?: true
-  img_src?: true
-  country_id?: true
-  brand_id?: true
-  create_at?: true
-  update_at?: true
+  perHourRentRate?: true
+  perDayRentRate?: true
+  imgSrc?: true
+  countryId?: true
+  brandId?: true
+  createAt?: true
+  updateAt?: true
   _all?: true
 }
 
@@ -214,13 +214,13 @@ export type CarsGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 export type CarsGroupByOutputType = {
   id: number
   name: string
-  per_hr_rent_rate: number
-  per_day_rent_rate: number
-  img_src: string
-  country_id: string
-  brand_id: string
-  create_at: Date
-  update_at: Date | null
+  perHourRentRate: number
+  perDayRentRate: number
+  imgSrc: string
+  countryId: string
+  brandId: string
+  createAt: Date
+  updateAt: Date | null
   _count: CarsCountAggregateOutputType | null
   _avg: CarsAvgAggregateOutputType | null
   _sum: CarsSumAggregateOutputType | null
@@ -249,31 +249,31 @@ export type CarsWhereInput = {
   NOT?: Prisma.CarsWhereInput | Prisma.CarsWhereInput[]
   id?: Prisma.IntFilter<"Cars"> | number
   name?: Prisma.StringFilter<"Cars"> | string
-  per_hr_rent_rate?: Prisma.FloatFilter<"Cars"> | number
-  per_day_rent_rate?: Prisma.FloatFilter<"Cars"> | number
-  img_src?: Prisma.StringFilter<"Cars"> | string
-  country_id?: Prisma.StringFilter<"Cars"> | string
-  brand_id?: Prisma.StringFilter<"Cars"> | string
-  create_at?: Prisma.DateTimeFilter<"Cars"> | Date | string
-  update_at?: Prisma.DateTimeNullableFilter<"Cars"> | Date | string | null
-  carRentHistory?: Prisma.CarRentHistoryListRelationFilter
-  country?: Prisma.XOR<Prisma.CountryScalarRelationFilter, Prisma.CountryWhereInput>
-  brand?: Prisma.XOR<Prisma.BrandScalarRelationFilter, Prisma.BrandWhereInput>
+  perHourRentRate?: Prisma.FloatFilter<"Cars"> | number
+  perDayRentRate?: Prisma.FloatFilter<"Cars"> | number
+  imgSrc?: Prisma.StringFilter<"Cars"> | string
+  countryId?: Prisma.StringFilter<"Cars"> | string
+  brandId?: Prisma.StringFilter<"Cars"> | string
+  createAt?: Prisma.DateTimeFilter<"Cars"> | Date | string
+  updateAt?: Prisma.DateTimeNullableFilter<"Cars"> | Date | string | null
+  carRentApproval?: Prisma.CarRentApprovalListRelationFilter
+  countries?: Prisma.XOR<Prisma.CountriesScalarRelationFilter, Prisma.CountriesWhereInput>
+  brands?: Prisma.XOR<Prisma.BrandsScalarRelationFilter, Prisma.BrandsWhereInput>
 }
 
 export type CarsOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  per_hr_rent_rate?: Prisma.SortOrder
-  per_day_rent_rate?: Prisma.SortOrder
-  img_src?: Prisma.SortOrder
-  country_id?: Prisma.SortOrder
-  brand_id?: Prisma.SortOrder
-  create_at?: Prisma.SortOrder
-  update_at?: Prisma.SortOrderInput | Prisma.SortOrder
-  carRentHistory?: Prisma.CarRentHistoryOrderByRelationAggregateInput
-  country?: Prisma.CountryOrderByWithRelationInput
-  brand?: Prisma.BrandOrderByWithRelationInput
+  perHourRentRate?: Prisma.SortOrder
+  perDayRentRate?: Prisma.SortOrder
+  imgSrc?: Prisma.SortOrder
+  countryId?: Prisma.SortOrder
+  brandId?: Prisma.SortOrder
+  createAt?: Prisma.SortOrder
+  updateAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  carRentApproval?: Prisma.CarRentApprovalOrderByRelationAggregateInput
+  countries?: Prisma.CountriesOrderByWithRelationInput
+  brands?: Prisma.BrandsOrderByWithRelationInput
 }
 
 export type CarsWhereUniqueInput = Prisma.AtLeast<{
@@ -282,28 +282,28 @@ export type CarsWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.CarsWhereInput[]
   NOT?: Prisma.CarsWhereInput | Prisma.CarsWhereInput[]
   name?: Prisma.StringFilter<"Cars"> | string
-  per_hr_rent_rate?: Prisma.FloatFilter<"Cars"> | number
-  per_day_rent_rate?: Prisma.FloatFilter<"Cars"> | number
-  img_src?: Prisma.StringFilter<"Cars"> | string
-  country_id?: Prisma.StringFilter<"Cars"> | string
-  brand_id?: Prisma.StringFilter<"Cars"> | string
-  create_at?: Prisma.DateTimeFilter<"Cars"> | Date | string
-  update_at?: Prisma.DateTimeNullableFilter<"Cars"> | Date | string | null
-  carRentHistory?: Prisma.CarRentHistoryListRelationFilter
-  country?: Prisma.XOR<Prisma.CountryScalarRelationFilter, Prisma.CountryWhereInput>
-  brand?: Prisma.XOR<Prisma.BrandScalarRelationFilter, Prisma.BrandWhereInput>
+  perHourRentRate?: Prisma.FloatFilter<"Cars"> | number
+  perDayRentRate?: Prisma.FloatFilter<"Cars"> | number
+  imgSrc?: Prisma.StringFilter<"Cars"> | string
+  countryId?: Prisma.StringFilter<"Cars"> | string
+  brandId?: Prisma.StringFilter<"Cars"> | string
+  createAt?: Prisma.DateTimeFilter<"Cars"> | Date | string
+  updateAt?: Prisma.DateTimeNullableFilter<"Cars"> | Date | string | null
+  carRentApproval?: Prisma.CarRentApprovalListRelationFilter
+  countries?: Prisma.XOR<Prisma.CountriesScalarRelationFilter, Prisma.CountriesWhereInput>
+  brands?: Prisma.XOR<Prisma.BrandsScalarRelationFilter, Prisma.BrandsWhereInput>
 }, "id">
 
 export type CarsOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  per_hr_rent_rate?: Prisma.SortOrder
-  per_day_rent_rate?: Prisma.SortOrder
-  img_src?: Prisma.SortOrder
-  country_id?: Prisma.SortOrder
-  brand_id?: Prisma.SortOrder
-  create_at?: Prisma.SortOrder
-  update_at?: Prisma.SortOrderInput | Prisma.SortOrder
+  perHourRentRate?: Prisma.SortOrder
+  perDayRentRate?: Prisma.SortOrder
+  imgSrc?: Prisma.SortOrder
+  countryId?: Prisma.SortOrder
+  brandId?: Prisma.SortOrder
+  createAt?: Prisma.SortOrder
+  updateAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.CarsCountOrderByAggregateInput
   _avg?: Prisma.CarsAvgOrderByAggregateInput
   _max?: Prisma.CarsMaxOrderByAggregateInput
@@ -317,144 +317,144 @@ export type CarsScalarWhereWithAggregatesInput = {
   NOT?: Prisma.CarsScalarWhereWithAggregatesInput | Prisma.CarsScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Cars"> | number
   name?: Prisma.StringWithAggregatesFilter<"Cars"> | string
-  per_hr_rent_rate?: Prisma.FloatWithAggregatesFilter<"Cars"> | number
-  per_day_rent_rate?: Prisma.FloatWithAggregatesFilter<"Cars"> | number
-  img_src?: Prisma.StringWithAggregatesFilter<"Cars"> | string
-  country_id?: Prisma.StringWithAggregatesFilter<"Cars"> | string
-  brand_id?: Prisma.StringWithAggregatesFilter<"Cars"> | string
-  create_at?: Prisma.DateTimeWithAggregatesFilter<"Cars"> | Date | string
-  update_at?: Prisma.DateTimeNullableWithAggregatesFilter<"Cars"> | Date | string | null
+  perHourRentRate?: Prisma.FloatWithAggregatesFilter<"Cars"> | number
+  perDayRentRate?: Prisma.FloatWithAggregatesFilter<"Cars"> | number
+  imgSrc?: Prisma.StringWithAggregatesFilter<"Cars"> | string
+  countryId?: Prisma.StringWithAggregatesFilter<"Cars"> | string
+  brandId?: Prisma.StringWithAggregatesFilter<"Cars"> | string
+  createAt?: Prisma.DateTimeWithAggregatesFilter<"Cars"> | Date | string
+  updateAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Cars"> | Date | string | null
 }
 
 export type CarsCreateInput = {
   name: string
-  per_hr_rent_rate: number
-  per_day_rent_rate: number
-  img_src: string
-  create_at?: Date | string
-  update_at?: Date | string | null
-  carRentHistory?: Prisma.CarRentHistoryCreateNestedManyWithoutCarsInput
-  country: Prisma.CountryCreateNestedOneWithoutCarsInput
-  brand: Prisma.BrandCreateNestedOneWithoutCarsInput
+  perHourRentRate: number
+  perDayRentRate: number
+  imgSrc: string
+  createAt?: Date | string
+  updateAt?: Date | string | null
+  carRentApproval?: Prisma.CarRentApprovalCreateNestedManyWithoutCarsInput
+  countries: Prisma.CountriesCreateNestedOneWithoutCarsInput
+  brands: Prisma.BrandsCreateNestedOneWithoutCarsInput
 }
 
 export type CarsUncheckedCreateInput = {
   id?: number
   name: string
-  per_hr_rent_rate: number
-  per_day_rent_rate: number
-  img_src: string
-  country_id: string
-  brand_id: string
-  create_at?: Date | string
-  update_at?: Date | string | null
-  carRentHistory?: Prisma.CarRentHistoryUncheckedCreateNestedManyWithoutCarsInput
+  perHourRentRate: number
+  perDayRentRate: number
+  imgSrc: string
+  countryId: string
+  brandId: string
+  createAt?: Date | string
+  updateAt?: Date | string | null
+  carRentApproval?: Prisma.CarRentApprovalUncheckedCreateNestedManyWithoutCarsInput
 }
 
 export type CarsUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  per_hr_rent_rate?: Prisma.FloatFieldUpdateOperationsInput | number
-  per_day_rent_rate?: Prisma.FloatFieldUpdateOperationsInput | number
-  img_src?: Prisma.StringFieldUpdateOperationsInput | string
-  create_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  update_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  carRentHistory?: Prisma.CarRentHistoryUpdateManyWithoutCarsNestedInput
-  country?: Prisma.CountryUpdateOneRequiredWithoutCarsNestedInput
-  brand?: Prisma.BrandUpdateOneRequiredWithoutCarsNestedInput
+  perHourRentRate?: Prisma.FloatFieldUpdateOperationsInput | number
+  perDayRentRate?: Prisma.FloatFieldUpdateOperationsInput | number
+  imgSrc?: Prisma.StringFieldUpdateOperationsInput | string
+  createAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  carRentApproval?: Prisma.CarRentApprovalUpdateManyWithoutCarsNestedInput
+  countries?: Prisma.CountriesUpdateOneRequiredWithoutCarsNestedInput
+  brands?: Prisma.BrandsUpdateOneRequiredWithoutCarsNestedInput
 }
 
 export type CarsUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  per_hr_rent_rate?: Prisma.FloatFieldUpdateOperationsInput | number
-  per_day_rent_rate?: Prisma.FloatFieldUpdateOperationsInput | number
-  img_src?: Prisma.StringFieldUpdateOperationsInput | string
-  country_id?: Prisma.StringFieldUpdateOperationsInput | string
-  brand_id?: Prisma.StringFieldUpdateOperationsInput | string
-  create_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  update_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  carRentHistory?: Prisma.CarRentHistoryUncheckedUpdateManyWithoutCarsNestedInput
+  perHourRentRate?: Prisma.FloatFieldUpdateOperationsInput | number
+  perDayRentRate?: Prisma.FloatFieldUpdateOperationsInput | number
+  imgSrc?: Prisma.StringFieldUpdateOperationsInput | string
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  brandId?: Prisma.StringFieldUpdateOperationsInput | string
+  createAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  carRentApproval?: Prisma.CarRentApprovalUncheckedUpdateManyWithoutCarsNestedInput
 }
 
 export type CarsCreateManyInput = {
   id?: number
   name: string
-  per_hr_rent_rate: number
-  per_day_rent_rate: number
-  img_src: string
-  country_id: string
-  brand_id: string
-  create_at?: Date | string
-  update_at?: Date | string | null
+  perHourRentRate: number
+  perDayRentRate: number
+  imgSrc: string
+  countryId: string
+  brandId: string
+  createAt?: Date | string
+  updateAt?: Date | string | null
 }
 
 export type CarsUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  per_hr_rent_rate?: Prisma.FloatFieldUpdateOperationsInput | number
-  per_day_rent_rate?: Prisma.FloatFieldUpdateOperationsInput | number
-  img_src?: Prisma.StringFieldUpdateOperationsInput | string
-  create_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  update_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  perHourRentRate?: Prisma.FloatFieldUpdateOperationsInput | number
+  perDayRentRate?: Prisma.FloatFieldUpdateOperationsInput | number
+  imgSrc?: Prisma.StringFieldUpdateOperationsInput | string
+  createAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type CarsUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  per_hr_rent_rate?: Prisma.FloatFieldUpdateOperationsInput | number
-  per_day_rent_rate?: Prisma.FloatFieldUpdateOperationsInput | number
-  img_src?: Prisma.StringFieldUpdateOperationsInput | string
-  country_id?: Prisma.StringFieldUpdateOperationsInput | string
-  brand_id?: Prisma.StringFieldUpdateOperationsInput | string
-  create_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  update_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  perHourRentRate?: Prisma.FloatFieldUpdateOperationsInput | number
+  perDayRentRate?: Prisma.FloatFieldUpdateOperationsInput | number
+  imgSrc?: Prisma.StringFieldUpdateOperationsInput | string
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  brandId?: Prisma.StringFieldUpdateOperationsInput | string
+  createAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type CarsCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  per_hr_rent_rate?: Prisma.SortOrder
-  per_day_rent_rate?: Prisma.SortOrder
-  img_src?: Prisma.SortOrder
-  country_id?: Prisma.SortOrder
-  brand_id?: Prisma.SortOrder
-  create_at?: Prisma.SortOrder
-  update_at?: Prisma.SortOrder
+  perHourRentRate?: Prisma.SortOrder
+  perDayRentRate?: Prisma.SortOrder
+  imgSrc?: Prisma.SortOrder
+  countryId?: Prisma.SortOrder
+  brandId?: Prisma.SortOrder
+  createAt?: Prisma.SortOrder
+  updateAt?: Prisma.SortOrder
 }
 
 export type CarsAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  per_hr_rent_rate?: Prisma.SortOrder
-  per_day_rent_rate?: Prisma.SortOrder
+  perHourRentRate?: Prisma.SortOrder
+  perDayRentRate?: Prisma.SortOrder
 }
 
 export type CarsMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  per_hr_rent_rate?: Prisma.SortOrder
-  per_day_rent_rate?: Prisma.SortOrder
-  img_src?: Prisma.SortOrder
-  country_id?: Prisma.SortOrder
-  brand_id?: Prisma.SortOrder
-  create_at?: Prisma.SortOrder
-  update_at?: Prisma.SortOrder
+  perHourRentRate?: Prisma.SortOrder
+  perDayRentRate?: Prisma.SortOrder
+  imgSrc?: Prisma.SortOrder
+  countryId?: Prisma.SortOrder
+  brandId?: Prisma.SortOrder
+  createAt?: Prisma.SortOrder
+  updateAt?: Prisma.SortOrder
 }
 
 export type CarsMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  per_hr_rent_rate?: Prisma.SortOrder
-  per_day_rent_rate?: Prisma.SortOrder
-  img_src?: Prisma.SortOrder
-  country_id?: Prisma.SortOrder
-  brand_id?: Prisma.SortOrder
-  create_at?: Prisma.SortOrder
-  update_at?: Prisma.SortOrder
+  perHourRentRate?: Prisma.SortOrder
+  perDayRentRate?: Prisma.SortOrder
+  imgSrc?: Prisma.SortOrder
+  countryId?: Prisma.SortOrder
+  brandId?: Prisma.SortOrder
+  createAt?: Prisma.SortOrder
+  updateAt?: Prisma.SortOrder
 }
 
 export type CarsSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  per_hr_rent_rate?: Prisma.SortOrder
-  per_day_rent_rate?: Prisma.SortOrder
+  perHourRentRate?: Prisma.SortOrder
+  perDayRentRate?: Prisma.SortOrder
 }
 
 export type CarsScalarRelationFilter = {
@@ -488,213 +488,213 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
 }
 
-export type CarsCreateNestedOneWithoutCarRentHistoryInput = {
-  create?: Prisma.XOR<Prisma.CarsCreateWithoutCarRentHistoryInput, Prisma.CarsUncheckedCreateWithoutCarRentHistoryInput>
-  connectOrCreate?: Prisma.CarsCreateOrConnectWithoutCarRentHistoryInput
+export type CarsCreateNestedOneWithoutCarRentApprovalInput = {
+  create?: Prisma.XOR<Prisma.CarsCreateWithoutCarRentApprovalInput, Prisma.CarsUncheckedCreateWithoutCarRentApprovalInput>
+  connectOrCreate?: Prisma.CarsCreateOrConnectWithoutCarRentApprovalInput
   connect?: Prisma.CarsWhereUniqueInput
 }
 
-export type CarsUpdateOneRequiredWithoutCarRentHistoryNestedInput = {
-  create?: Prisma.XOR<Prisma.CarsCreateWithoutCarRentHistoryInput, Prisma.CarsUncheckedCreateWithoutCarRentHistoryInput>
-  connectOrCreate?: Prisma.CarsCreateOrConnectWithoutCarRentHistoryInput
-  upsert?: Prisma.CarsUpsertWithoutCarRentHistoryInput
+export type CarsUpdateOneRequiredWithoutCarRentApprovalNestedInput = {
+  create?: Prisma.XOR<Prisma.CarsCreateWithoutCarRentApprovalInput, Prisma.CarsUncheckedCreateWithoutCarRentApprovalInput>
+  connectOrCreate?: Prisma.CarsCreateOrConnectWithoutCarRentApprovalInput
+  upsert?: Prisma.CarsUpsertWithoutCarRentApprovalInput
   connect?: Prisma.CarsWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.CarsUpdateToOneWithWhereWithoutCarRentHistoryInput, Prisma.CarsUpdateWithoutCarRentHistoryInput>, Prisma.CarsUncheckedUpdateWithoutCarRentHistoryInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CarsUpdateToOneWithWhereWithoutCarRentApprovalInput, Prisma.CarsUpdateWithoutCarRentApprovalInput>, Prisma.CarsUncheckedUpdateWithoutCarRentApprovalInput>
 }
 
-export type CarsCreateNestedManyWithoutCountryInput = {
-  create?: Prisma.XOR<Prisma.CarsCreateWithoutCountryInput, Prisma.CarsUncheckedCreateWithoutCountryInput> | Prisma.CarsCreateWithoutCountryInput[] | Prisma.CarsUncheckedCreateWithoutCountryInput[]
-  connectOrCreate?: Prisma.CarsCreateOrConnectWithoutCountryInput | Prisma.CarsCreateOrConnectWithoutCountryInput[]
-  createMany?: Prisma.CarsCreateManyCountryInputEnvelope
+export type CarsCreateNestedManyWithoutCountriesInput = {
+  create?: Prisma.XOR<Prisma.CarsCreateWithoutCountriesInput, Prisma.CarsUncheckedCreateWithoutCountriesInput> | Prisma.CarsCreateWithoutCountriesInput[] | Prisma.CarsUncheckedCreateWithoutCountriesInput[]
+  connectOrCreate?: Prisma.CarsCreateOrConnectWithoutCountriesInput | Prisma.CarsCreateOrConnectWithoutCountriesInput[]
+  createMany?: Prisma.CarsCreateManyCountriesInputEnvelope
   connect?: Prisma.CarsWhereUniqueInput | Prisma.CarsWhereUniqueInput[]
 }
 
-export type CarsUncheckedCreateNestedManyWithoutCountryInput = {
-  create?: Prisma.XOR<Prisma.CarsCreateWithoutCountryInput, Prisma.CarsUncheckedCreateWithoutCountryInput> | Prisma.CarsCreateWithoutCountryInput[] | Prisma.CarsUncheckedCreateWithoutCountryInput[]
-  connectOrCreate?: Prisma.CarsCreateOrConnectWithoutCountryInput | Prisma.CarsCreateOrConnectWithoutCountryInput[]
-  createMany?: Prisma.CarsCreateManyCountryInputEnvelope
+export type CarsUncheckedCreateNestedManyWithoutCountriesInput = {
+  create?: Prisma.XOR<Prisma.CarsCreateWithoutCountriesInput, Prisma.CarsUncheckedCreateWithoutCountriesInput> | Prisma.CarsCreateWithoutCountriesInput[] | Prisma.CarsUncheckedCreateWithoutCountriesInput[]
+  connectOrCreate?: Prisma.CarsCreateOrConnectWithoutCountriesInput | Prisma.CarsCreateOrConnectWithoutCountriesInput[]
+  createMany?: Prisma.CarsCreateManyCountriesInputEnvelope
   connect?: Prisma.CarsWhereUniqueInput | Prisma.CarsWhereUniqueInput[]
 }
 
-export type CarsUpdateManyWithoutCountryNestedInput = {
-  create?: Prisma.XOR<Prisma.CarsCreateWithoutCountryInput, Prisma.CarsUncheckedCreateWithoutCountryInput> | Prisma.CarsCreateWithoutCountryInput[] | Prisma.CarsUncheckedCreateWithoutCountryInput[]
-  connectOrCreate?: Prisma.CarsCreateOrConnectWithoutCountryInput | Prisma.CarsCreateOrConnectWithoutCountryInput[]
-  upsert?: Prisma.CarsUpsertWithWhereUniqueWithoutCountryInput | Prisma.CarsUpsertWithWhereUniqueWithoutCountryInput[]
-  createMany?: Prisma.CarsCreateManyCountryInputEnvelope
+export type CarsUpdateManyWithoutCountriesNestedInput = {
+  create?: Prisma.XOR<Prisma.CarsCreateWithoutCountriesInput, Prisma.CarsUncheckedCreateWithoutCountriesInput> | Prisma.CarsCreateWithoutCountriesInput[] | Prisma.CarsUncheckedCreateWithoutCountriesInput[]
+  connectOrCreate?: Prisma.CarsCreateOrConnectWithoutCountriesInput | Prisma.CarsCreateOrConnectWithoutCountriesInput[]
+  upsert?: Prisma.CarsUpsertWithWhereUniqueWithoutCountriesInput | Prisma.CarsUpsertWithWhereUniqueWithoutCountriesInput[]
+  createMany?: Prisma.CarsCreateManyCountriesInputEnvelope
   set?: Prisma.CarsWhereUniqueInput | Prisma.CarsWhereUniqueInput[]
   disconnect?: Prisma.CarsWhereUniqueInput | Prisma.CarsWhereUniqueInput[]
   delete?: Prisma.CarsWhereUniqueInput | Prisma.CarsWhereUniqueInput[]
   connect?: Prisma.CarsWhereUniqueInput | Prisma.CarsWhereUniqueInput[]
-  update?: Prisma.CarsUpdateWithWhereUniqueWithoutCountryInput | Prisma.CarsUpdateWithWhereUniqueWithoutCountryInput[]
-  updateMany?: Prisma.CarsUpdateManyWithWhereWithoutCountryInput | Prisma.CarsUpdateManyWithWhereWithoutCountryInput[]
+  update?: Prisma.CarsUpdateWithWhereUniqueWithoutCountriesInput | Prisma.CarsUpdateWithWhereUniqueWithoutCountriesInput[]
+  updateMany?: Prisma.CarsUpdateManyWithWhereWithoutCountriesInput | Prisma.CarsUpdateManyWithWhereWithoutCountriesInput[]
   deleteMany?: Prisma.CarsScalarWhereInput | Prisma.CarsScalarWhereInput[]
 }
 
-export type CarsUncheckedUpdateManyWithoutCountryNestedInput = {
-  create?: Prisma.XOR<Prisma.CarsCreateWithoutCountryInput, Prisma.CarsUncheckedCreateWithoutCountryInput> | Prisma.CarsCreateWithoutCountryInput[] | Prisma.CarsUncheckedCreateWithoutCountryInput[]
-  connectOrCreate?: Prisma.CarsCreateOrConnectWithoutCountryInput | Prisma.CarsCreateOrConnectWithoutCountryInput[]
-  upsert?: Prisma.CarsUpsertWithWhereUniqueWithoutCountryInput | Prisma.CarsUpsertWithWhereUniqueWithoutCountryInput[]
-  createMany?: Prisma.CarsCreateManyCountryInputEnvelope
+export type CarsUncheckedUpdateManyWithoutCountriesNestedInput = {
+  create?: Prisma.XOR<Prisma.CarsCreateWithoutCountriesInput, Prisma.CarsUncheckedCreateWithoutCountriesInput> | Prisma.CarsCreateWithoutCountriesInput[] | Prisma.CarsUncheckedCreateWithoutCountriesInput[]
+  connectOrCreate?: Prisma.CarsCreateOrConnectWithoutCountriesInput | Prisma.CarsCreateOrConnectWithoutCountriesInput[]
+  upsert?: Prisma.CarsUpsertWithWhereUniqueWithoutCountriesInput | Prisma.CarsUpsertWithWhereUniqueWithoutCountriesInput[]
+  createMany?: Prisma.CarsCreateManyCountriesInputEnvelope
   set?: Prisma.CarsWhereUniqueInput | Prisma.CarsWhereUniqueInput[]
   disconnect?: Prisma.CarsWhereUniqueInput | Prisma.CarsWhereUniqueInput[]
   delete?: Prisma.CarsWhereUniqueInput | Prisma.CarsWhereUniqueInput[]
   connect?: Prisma.CarsWhereUniqueInput | Prisma.CarsWhereUniqueInput[]
-  update?: Prisma.CarsUpdateWithWhereUniqueWithoutCountryInput | Prisma.CarsUpdateWithWhereUniqueWithoutCountryInput[]
-  updateMany?: Prisma.CarsUpdateManyWithWhereWithoutCountryInput | Prisma.CarsUpdateManyWithWhereWithoutCountryInput[]
+  update?: Prisma.CarsUpdateWithWhereUniqueWithoutCountriesInput | Prisma.CarsUpdateWithWhereUniqueWithoutCountriesInput[]
+  updateMany?: Prisma.CarsUpdateManyWithWhereWithoutCountriesInput | Prisma.CarsUpdateManyWithWhereWithoutCountriesInput[]
   deleteMany?: Prisma.CarsScalarWhereInput | Prisma.CarsScalarWhereInput[]
 }
 
-export type CarsCreateNestedManyWithoutBrandInput = {
-  create?: Prisma.XOR<Prisma.CarsCreateWithoutBrandInput, Prisma.CarsUncheckedCreateWithoutBrandInput> | Prisma.CarsCreateWithoutBrandInput[] | Prisma.CarsUncheckedCreateWithoutBrandInput[]
-  connectOrCreate?: Prisma.CarsCreateOrConnectWithoutBrandInput | Prisma.CarsCreateOrConnectWithoutBrandInput[]
-  createMany?: Prisma.CarsCreateManyBrandInputEnvelope
+export type CarsCreateNestedManyWithoutBrandsInput = {
+  create?: Prisma.XOR<Prisma.CarsCreateWithoutBrandsInput, Prisma.CarsUncheckedCreateWithoutBrandsInput> | Prisma.CarsCreateWithoutBrandsInput[] | Prisma.CarsUncheckedCreateWithoutBrandsInput[]
+  connectOrCreate?: Prisma.CarsCreateOrConnectWithoutBrandsInput | Prisma.CarsCreateOrConnectWithoutBrandsInput[]
+  createMany?: Prisma.CarsCreateManyBrandsInputEnvelope
   connect?: Prisma.CarsWhereUniqueInput | Prisma.CarsWhereUniqueInput[]
 }
 
-export type CarsUncheckedCreateNestedManyWithoutBrandInput = {
-  create?: Prisma.XOR<Prisma.CarsCreateWithoutBrandInput, Prisma.CarsUncheckedCreateWithoutBrandInput> | Prisma.CarsCreateWithoutBrandInput[] | Prisma.CarsUncheckedCreateWithoutBrandInput[]
-  connectOrCreate?: Prisma.CarsCreateOrConnectWithoutBrandInput | Prisma.CarsCreateOrConnectWithoutBrandInput[]
-  createMany?: Prisma.CarsCreateManyBrandInputEnvelope
+export type CarsUncheckedCreateNestedManyWithoutBrandsInput = {
+  create?: Prisma.XOR<Prisma.CarsCreateWithoutBrandsInput, Prisma.CarsUncheckedCreateWithoutBrandsInput> | Prisma.CarsCreateWithoutBrandsInput[] | Prisma.CarsUncheckedCreateWithoutBrandsInput[]
+  connectOrCreate?: Prisma.CarsCreateOrConnectWithoutBrandsInput | Prisma.CarsCreateOrConnectWithoutBrandsInput[]
+  createMany?: Prisma.CarsCreateManyBrandsInputEnvelope
   connect?: Prisma.CarsWhereUniqueInput | Prisma.CarsWhereUniqueInput[]
 }
 
-export type CarsUpdateManyWithoutBrandNestedInput = {
-  create?: Prisma.XOR<Prisma.CarsCreateWithoutBrandInput, Prisma.CarsUncheckedCreateWithoutBrandInput> | Prisma.CarsCreateWithoutBrandInput[] | Prisma.CarsUncheckedCreateWithoutBrandInput[]
-  connectOrCreate?: Prisma.CarsCreateOrConnectWithoutBrandInput | Prisma.CarsCreateOrConnectWithoutBrandInput[]
-  upsert?: Prisma.CarsUpsertWithWhereUniqueWithoutBrandInput | Prisma.CarsUpsertWithWhereUniqueWithoutBrandInput[]
-  createMany?: Prisma.CarsCreateManyBrandInputEnvelope
+export type CarsUpdateManyWithoutBrandsNestedInput = {
+  create?: Prisma.XOR<Prisma.CarsCreateWithoutBrandsInput, Prisma.CarsUncheckedCreateWithoutBrandsInput> | Prisma.CarsCreateWithoutBrandsInput[] | Prisma.CarsUncheckedCreateWithoutBrandsInput[]
+  connectOrCreate?: Prisma.CarsCreateOrConnectWithoutBrandsInput | Prisma.CarsCreateOrConnectWithoutBrandsInput[]
+  upsert?: Prisma.CarsUpsertWithWhereUniqueWithoutBrandsInput | Prisma.CarsUpsertWithWhereUniqueWithoutBrandsInput[]
+  createMany?: Prisma.CarsCreateManyBrandsInputEnvelope
   set?: Prisma.CarsWhereUniqueInput | Prisma.CarsWhereUniqueInput[]
   disconnect?: Prisma.CarsWhereUniqueInput | Prisma.CarsWhereUniqueInput[]
   delete?: Prisma.CarsWhereUniqueInput | Prisma.CarsWhereUniqueInput[]
   connect?: Prisma.CarsWhereUniqueInput | Prisma.CarsWhereUniqueInput[]
-  update?: Prisma.CarsUpdateWithWhereUniqueWithoutBrandInput | Prisma.CarsUpdateWithWhereUniqueWithoutBrandInput[]
-  updateMany?: Prisma.CarsUpdateManyWithWhereWithoutBrandInput | Prisma.CarsUpdateManyWithWhereWithoutBrandInput[]
+  update?: Prisma.CarsUpdateWithWhereUniqueWithoutBrandsInput | Prisma.CarsUpdateWithWhereUniqueWithoutBrandsInput[]
+  updateMany?: Prisma.CarsUpdateManyWithWhereWithoutBrandsInput | Prisma.CarsUpdateManyWithWhereWithoutBrandsInput[]
   deleteMany?: Prisma.CarsScalarWhereInput | Prisma.CarsScalarWhereInput[]
 }
 
-export type CarsUncheckedUpdateManyWithoutBrandNestedInput = {
-  create?: Prisma.XOR<Prisma.CarsCreateWithoutBrandInput, Prisma.CarsUncheckedCreateWithoutBrandInput> | Prisma.CarsCreateWithoutBrandInput[] | Prisma.CarsUncheckedCreateWithoutBrandInput[]
-  connectOrCreate?: Prisma.CarsCreateOrConnectWithoutBrandInput | Prisma.CarsCreateOrConnectWithoutBrandInput[]
-  upsert?: Prisma.CarsUpsertWithWhereUniqueWithoutBrandInput | Prisma.CarsUpsertWithWhereUniqueWithoutBrandInput[]
-  createMany?: Prisma.CarsCreateManyBrandInputEnvelope
+export type CarsUncheckedUpdateManyWithoutBrandsNestedInput = {
+  create?: Prisma.XOR<Prisma.CarsCreateWithoutBrandsInput, Prisma.CarsUncheckedCreateWithoutBrandsInput> | Prisma.CarsCreateWithoutBrandsInput[] | Prisma.CarsUncheckedCreateWithoutBrandsInput[]
+  connectOrCreate?: Prisma.CarsCreateOrConnectWithoutBrandsInput | Prisma.CarsCreateOrConnectWithoutBrandsInput[]
+  upsert?: Prisma.CarsUpsertWithWhereUniqueWithoutBrandsInput | Prisma.CarsUpsertWithWhereUniqueWithoutBrandsInput[]
+  createMany?: Prisma.CarsCreateManyBrandsInputEnvelope
   set?: Prisma.CarsWhereUniqueInput | Prisma.CarsWhereUniqueInput[]
   disconnect?: Prisma.CarsWhereUniqueInput | Prisma.CarsWhereUniqueInput[]
   delete?: Prisma.CarsWhereUniqueInput | Prisma.CarsWhereUniqueInput[]
   connect?: Prisma.CarsWhereUniqueInput | Prisma.CarsWhereUniqueInput[]
-  update?: Prisma.CarsUpdateWithWhereUniqueWithoutBrandInput | Prisma.CarsUpdateWithWhereUniqueWithoutBrandInput[]
-  updateMany?: Prisma.CarsUpdateManyWithWhereWithoutBrandInput | Prisma.CarsUpdateManyWithWhereWithoutBrandInput[]
+  update?: Prisma.CarsUpdateWithWhereUniqueWithoutBrandsInput | Prisma.CarsUpdateWithWhereUniqueWithoutBrandsInput[]
+  updateMany?: Prisma.CarsUpdateManyWithWhereWithoutBrandsInput | Prisma.CarsUpdateManyWithWhereWithoutBrandsInput[]
   deleteMany?: Prisma.CarsScalarWhereInput | Prisma.CarsScalarWhereInput[]
 }
 
-export type CarsCreateWithoutCarRentHistoryInput = {
+export type CarsCreateWithoutCarRentApprovalInput = {
   name: string
-  per_hr_rent_rate: number
-  per_day_rent_rate: number
-  img_src: string
-  create_at?: Date | string
-  update_at?: Date | string | null
-  country: Prisma.CountryCreateNestedOneWithoutCarsInput
-  brand: Prisma.BrandCreateNestedOneWithoutCarsInput
+  perHourRentRate: number
+  perDayRentRate: number
+  imgSrc: string
+  createAt?: Date | string
+  updateAt?: Date | string | null
+  countries: Prisma.CountriesCreateNestedOneWithoutCarsInput
+  brands: Prisma.BrandsCreateNestedOneWithoutCarsInput
 }
 
-export type CarsUncheckedCreateWithoutCarRentHistoryInput = {
+export type CarsUncheckedCreateWithoutCarRentApprovalInput = {
   id?: number
   name: string
-  per_hr_rent_rate: number
-  per_day_rent_rate: number
-  img_src: string
-  country_id: string
-  brand_id: string
-  create_at?: Date | string
-  update_at?: Date | string | null
+  perHourRentRate: number
+  perDayRentRate: number
+  imgSrc: string
+  countryId: string
+  brandId: string
+  createAt?: Date | string
+  updateAt?: Date | string | null
 }
 
-export type CarsCreateOrConnectWithoutCarRentHistoryInput = {
+export type CarsCreateOrConnectWithoutCarRentApprovalInput = {
   where: Prisma.CarsWhereUniqueInput
-  create: Prisma.XOR<Prisma.CarsCreateWithoutCarRentHistoryInput, Prisma.CarsUncheckedCreateWithoutCarRentHistoryInput>
+  create: Prisma.XOR<Prisma.CarsCreateWithoutCarRentApprovalInput, Prisma.CarsUncheckedCreateWithoutCarRentApprovalInput>
 }
 
-export type CarsUpsertWithoutCarRentHistoryInput = {
-  update: Prisma.XOR<Prisma.CarsUpdateWithoutCarRentHistoryInput, Prisma.CarsUncheckedUpdateWithoutCarRentHistoryInput>
-  create: Prisma.XOR<Prisma.CarsCreateWithoutCarRentHistoryInput, Prisma.CarsUncheckedCreateWithoutCarRentHistoryInput>
+export type CarsUpsertWithoutCarRentApprovalInput = {
+  update: Prisma.XOR<Prisma.CarsUpdateWithoutCarRentApprovalInput, Prisma.CarsUncheckedUpdateWithoutCarRentApprovalInput>
+  create: Prisma.XOR<Prisma.CarsCreateWithoutCarRentApprovalInput, Prisma.CarsUncheckedCreateWithoutCarRentApprovalInput>
   where?: Prisma.CarsWhereInput
 }
 
-export type CarsUpdateToOneWithWhereWithoutCarRentHistoryInput = {
+export type CarsUpdateToOneWithWhereWithoutCarRentApprovalInput = {
   where?: Prisma.CarsWhereInput
-  data: Prisma.XOR<Prisma.CarsUpdateWithoutCarRentHistoryInput, Prisma.CarsUncheckedUpdateWithoutCarRentHistoryInput>
+  data: Prisma.XOR<Prisma.CarsUpdateWithoutCarRentApprovalInput, Prisma.CarsUncheckedUpdateWithoutCarRentApprovalInput>
 }
 
-export type CarsUpdateWithoutCarRentHistoryInput = {
+export type CarsUpdateWithoutCarRentApprovalInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  per_hr_rent_rate?: Prisma.FloatFieldUpdateOperationsInput | number
-  per_day_rent_rate?: Prisma.FloatFieldUpdateOperationsInput | number
-  img_src?: Prisma.StringFieldUpdateOperationsInput | string
-  create_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  update_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  country?: Prisma.CountryUpdateOneRequiredWithoutCarsNestedInput
-  brand?: Prisma.BrandUpdateOneRequiredWithoutCarsNestedInput
+  perHourRentRate?: Prisma.FloatFieldUpdateOperationsInput | number
+  perDayRentRate?: Prisma.FloatFieldUpdateOperationsInput | number
+  imgSrc?: Prisma.StringFieldUpdateOperationsInput | string
+  createAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  countries?: Prisma.CountriesUpdateOneRequiredWithoutCarsNestedInput
+  brands?: Prisma.BrandsUpdateOneRequiredWithoutCarsNestedInput
 }
 
-export type CarsUncheckedUpdateWithoutCarRentHistoryInput = {
+export type CarsUncheckedUpdateWithoutCarRentApprovalInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  per_hr_rent_rate?: Prisma.FloatFieldUpdateOperationsInput | number
-  per_day_rent_rate?: Prisma.FloatFieldUpdateOperationsInput | number
-  img_src?: Prisma.StringFieldUpdateOperationsInput | string
-  country_id?: Prisma.StringFieldUpdateOperationsInput | string
-  brand_id?: Prisma.StringFieldUpdateOperationsInput | string
-  create_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  update_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  perHourRentRate?: Prisma.FloatFieldUpdateOperationsInput | number
+  perDayRentRate?: Prisma.FloatFieldUpdateOperationsInput | number
+  imgSrc?: Prisma.StringFieldUpdateOperationsInput | string
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  brandId?: Prisma.StringFieldUpdateOperationsInput | string
+  createAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
-export type CarsCreateWithoutCountryInput = {
+export type CarsCreateWithoutCountriesInput = {
   name: string
-  per_hr_rent_rate: number
-  per_day_rent_rate: number
-  img_src: string
-  create_at?: Date | string
-  update_at?: Date | string | null
-  carRentHistory?: Prisma.CarRentHistoryCreateNestedManyWithoutCarsInput
-  brand: Prisma.BrandCreateNestedOneWithoutCarsInput
+  perHourRentRate: number
+  perDayRentRate: number
+  imgSrc: string
+  createAt?: Date | string
+  updateAt?: Date | string | null
+  carRentApproval?: Prisma.CarRentApprovalCreateNestedManyWithoutCarsInput
+  brands: Prisma.BrandsCreateNestedOneWithoutCarsInput
 }
 
-export type CarsUncheckedCreateWithoutCountryInput = {
+export type CarsUncheckedCreateWithoutCountriesInput = {
   id?: number
   name: string
-  per_hr_rent_rate: number
-  per_day_rent_rate: number
-  img_src: string
-  brand_id: string
-  create_at?: Date | string
-  update_at?: Date | string | null
-  carRentHistory?: Prisma.CarRentHistoryUncheckedCreateNestedManyWithoutCarsInput
+  perHourRentRate: number
+  perDayRentRate: number
+  imgSrc: string
+  brandId: string
+  createAt?: Date | string
+  updateAt?: Date | string | null
+  carRentApproval?: Prisma.CarRentApprovalUncheckedCreateNestedManyWithoutCarsInput
 }
 
-export type CarsCreateOrConnectWithoutCountryInput = {
+export type CarsCreateOrConnectWithoutCountriesInput = {
   where: Prisma.CarsWhereUniqueInput
-  create: Prisma.XOR<Prisma.CarsCreateWithoutCountryInput, Prisma.CarsUncheckedCreateWithoutCountryInput>
+  create: Prisma.XOR<Prisma.CarsCreateWithoutCountriesInput, Prisma.CarsUncheckedCreateWithoutCountriesInput>
 }
 
-export type CarsCreateManyCountryInputEnvelope = {
-  data: Prisma.CarsCreateManyCountryInput | Prisma.CarsCreateManyCountryInput[]
+export type CarsCreateManyCountriesInputEnvelope = {
+  data: Prisma.CarsCreateManyCountriesInput | Prisma.CarsCreateManyCountriesInput[]
   skipDuplicates?: boolean
 }
 
-export type CarsUpsertWithWhereUniqueWithoutCountryInput = {
+export type CarsUpsertWithWhereUniqueWithoutCountriesInput = {
   where: Prisma.CarsWhereUniqueInput
-  update: Prisma.XOR<Prisma.CarsUpdateWithoutCountryInput, Prisma.CarsUncheckedUpdateWithoutCountryInput>
-  create: Prisma.XOR<Prisma.CarsCreateWithoutCountryInput, Prisma.CarsUncheckedCreateWithoutCountryInput>
+  update: Prisma.XOR<Prisma.CarsUpdateWithoutCountriesInput, Prisma.CarsUncheckedUpdateWithoutCountriesInput>
+  create: Prisma.XOR<Prisma.CarsCreateWithoutCountriesInput, Prisma.CarsUncheckedCreateWithoutCountriesInput>
 }
 
-export type CarsUpdateWithWhereUniqueWithoutCountryInput = {
+export type CarsUpdateWithWhereUniqueWithoutCountriesInput = {
   where: Prisma.CarsWhereUniqueInput
-  data: Prisma.XOR<Prisma.CarsUpdateWithoutCountryInput, Prisma.CarsUncheckedUpdateWithoutCountryInput>
+  data: Prisma.XOR<Prisma.CarsUpdateWithoutCountriesInput, Prisma.CarsUncheckedUpdateWithoutCountriesInput>
 }
 
-export type CarsUpdateManyWithWhereWithoutCountryInput = {
+export type CarsUpdateManyWithWhereWithoutCountriesInput = {
   where: Prisma.CarsScalarWhereInput
-  data: Prisma.XOR<Prisma.CarsUpdateManyMutationInput, Prisma.CarsUncheckedUpdateManyWithoutCountryInput>
+  data: Prisma.XOR<Prisma.CarsUpdateManyMutationInput, Prisma.CarsUncheckedUpdateManyWithoutCountriesInput>
 }
 
 export type CarsScalarWhereInput = {
@@ -703,152 +703,152 @@ export type CarsScalarWhereInput = {
   NOT?: Prisma.CarsScalarWhereInput | Prisma.CarsScalarWhereInput[]
   id?: Prisma.IntFilter<"Cars"> | number
   name?: Prisma.StringFilter<"Cars"> | string
-  per_hr_rent_rate?: Prisma.FloatFilter<"Cars"> | number
-  per_day_rent_rate?: Prisma.FloatFilter<"Cars"> | number
-  img_src?: Prisma.StringFilter<"Cars"> | string
-  country_id?: Prisma.StringFilter<"Cars"> | string
-  brand_id?: Prisma.StringFilter<"Cars"> | string
-  create_at?: Prisma.DateTimeFilter<"Cars"> | Date | string
-  update_at?: Prisma.DateTimeNullableFilter<"Cars"> | Date | string | null
+  perHourRentRate?: Prisma.FloatFilter<"Cars"> | number
+  perDayRentRate?: Prisma.FloatFilter<"Cars"> | number
+  imgSrc?: Prisma.StringFilter<"Cars"> | string
+  countryId?: Prisma.StringFilter<"Cars"> | string
+  brandId?: Prisma.StringFilter<"Cars"> | string
+  createAt?: Prisma.DateTimeFilter<"Cars"> | Date | string
+  updateAt?: Prisma.DateTimeNullableFilter<"Cars"> | Date | string | null
 }
 
-export type CarsCreateWithoutBrandInput = {
+export type CarsCreateWithoutBrandsInput = {
   name: string
-  per_hr_rent_rate: number
-  per_day_rent_rate: number
-  img_src: string
-  create_at?: Date | string
-  update_at?: Date | string | null
-  carRentHistory?: Prisma.CarRentHistoryCreateNestedManyWithoutCarsInput
-  country: Prisma.CountryCreateNestedOneWithoutCarsInput
+  perHourRentRate: number
+  perDayRentRate: number
+  imgSrc: string
+  createAt?: Date | string
+  updateAt?: Date | string | null
+  carRentApproval?: Prisma.CarRentApprovalCreateNestedManyWithoutCarsInput
+  countries: Prisma.CountriesCreateNestedOneWithoutCarsInput
 }
 
-export type CarsUncheckedCreateWithoutBrandInput = {
+export type CarsUncheckedCreateWithoutBrandsInput = {
   id?: number
   name: string
-  per_hr_rent_rate: number
-  per_day_rent_rate: number
-  img_src: string
-  country_id: string
-  create_at?: Date | string
-  update_at?: Date | string | null
-  carRentHistory?: Prisma.CarRentHistoryUncheckedCreateNestedManyWithoutCarsInput
+  perHourRentRate: number
+  perDayRentRate: number
+  imgSrc: string
+  countryId: string
+  createAt?: Date | string
+  updateAt?: Date | string | null
+  carRentApproval?: Prisma.CarRentApprovalUncheckedCreateNestedManyWithoutCarsInput
 }
 
-export type CarsCreateOrConnectWithoutBrandInput = {
+export type CarsCreateOrConnectWithoutBrandsInput = {
   where: Prisma.CarsWhereUniqueInput
-  create: Prisma.XOR<Prisma.CarsCreateWithoutBrandInput, Prisma.CarsUncheckedCreateWithoutBrandInput>
+  create: Prisma.XOR<Prisma.CarsCreateWithoutBrandsInput, Prisma.CarsUncheckedCreateWithoutBrandsInput>
 }
 
-export type CarsCreateManyBrandInputEnvelope = {
-  data: Prisma.CarsCreateManyBrandInput | Prisma.CarsCreateManyBrandInput[]
+export type CarsCreateManyBrandsInputEnvelope = {
+  data: Prisma.CarsCreateManyBrandsInput | Prisma.CarsCreateManyBrandsInput[]
   skipDuplicates?: boolean
 }
 
-export type CarsUpsertWithWhereUniqueWithoutBrandInput = {
+export type CarsUpsertWithWhereUniqueWithoutBrandsInput = {
   where: Prisma.CarsWhereUniqueInput
-  update: Prisma.XOR<Prisma.CarsUpdateWithoutBrandInput, Prisma.CarsUncheckedUpdateWithoutBrandInput>
-  create: Prisma.XOR<Prisma.CarsCreateWithoutBrandInput, Prisma.CarsUncheckedCreateWithoutBrandInput>
+  update: Prisma.XOR<Prisma.CarsUpdateWithoutBrandsInput, Prisma.CarsUncheckedUpdateWithoutBrandsInput>
+  create: Prisma.XOR<Prisma.CarsCreateWithoutBrandsInput, Prisma.CarsUncheckedCreateWithoutBrandsInput>
 }
 
-export type CarsUpdateWithWhereUniqueWithoutBrandInput = {
+export type CarsUpdateWithWhereUniqueWithoutBrandsInput = {
   where: Prisma.CarsWhereUniqueInput
-  data: Prisma.XOR<Prisma.CarsUpdateWithoutBrandInput, Prisma.CarsUncheckedUpdateWithoutBrandInput>
+  data: Prisma.XOR<Prisma.CarsUpdateWithoutBrandsInput, Prisma.CarsUncheckedUpdateWithoutBrandsInput>
 }
 
-export type CarsUpdateManyWithWhereWithoutBrandInput = {
+export type CarsUpdateManyWithWhereWithoutBrandsInput = {
   where: Prisma.CarsScalarWhereInput
-  data: Prisma.XOR<Prisma.CarsUpdateManyMutationInput, Prisma.CarsUncheckedUpdateManyWithoutBrandInput>
+  data: Prisma.XOR<Prisma.CarsUpdateManyMutationInput, Prisma.CarsUncheckedUpdateManyWithoutBrandsInput>
 }
 
-export type CarsCreateManyCountryInput = {
+export type CarsCreateManyCountriesInput = {
   id?: number
   name: string
-  per_hr_rent_rate: number
-  per_day_rent_rate: number
-  img_src: string
-  brand_id: string
-  create_at?: Date | string
-  update_at?: Date | string | null
+  perHourRentRate: number
+  perDayRentRate: number
+  imgSrc: string
+  brandId: string
+  createAt?: Date | string
+  updateAt?: Date | string | null
 }
 
-export type CarsUpdateWithoutCountryInput = {
+export type CarsUpdateWithoutCountriesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  per_hr_rent_rate?: Prisma.FloatFieldUpdateOperationsInput | number
-  per_day_rent_rate?: Prisma.FloatFieldUpdateOperationsInput | number
-  img_src?: Prisma.StringFieldUpdateOperationsInput | string
-  create_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  update_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  carRentHistory?: Prisma.CarRentHistoryUpdateManyWithoutCarsNestedInput
-  brand?: Prisma.BrandUpdateOneRequiredWithoutCarsNestedInput
+  perHourRentRate?: Prisma.FloatFieldUpdateOperationsInput | number
+  perDayRentRate?: Prisma.FloatFieldUpdateOperationsInput | number
+  imgSrc?: Prisma.StringFieldUpdateOperationsInput | string
+  createAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  carRentApproval?: Prisma.CarRentApprovalUpdateManyWithoutCarsNestedInput
+  brands?: Prisma.BrandsUpdateOneRequiredWithoutCarsNestedInput
 }
 
-export type CarsUncheckedUpdateWithoutCountryInput = {
+export type CarsUncheckedUpdateWithoutCountriesInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  per_hr_rent_rate?: Prisma.FloatFieldUpdateOperationsInput | number
-  per_day_rent_rate?: Prisma.FloatFieldUpdateOperationsInput | number
-  img_src?: Prisma.StringFieldUpdateOperationsInput | string
-  brand_id?: Prisma.StringFieldUpdateOperationsInput | string
-  create_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  update_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  carRentHistory?: Prisma.CarRentHistoryUncheckedUpdateManyWithoutCarsNestedInput
+  perHourRentRate?: Prisma.FloatFieldUpdateOperationsInput | number
+  perDayRentRate?: Prisma.FloatFieldUpdateOperationsInput | number
+  imgSrc?: Prisma.StringFieldUpdateOperationsInput | string
+  brandId?: Prisma.StringFieldUpdateOperationsInput | string
+  createAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  carRentApproval?: Prisma.CarRentApprovalUncheckedUpdateManyWithoutCarsNestedInput
 }
 
-export type CarsUncheckedUpdateManyWithoutCountryInput = {
+export type CarsUncheckedUpdateManyWithoutCountriesInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  per_hr_rent_rate?: Prisma.FloatFieldUpdateOperationsInput | number
-  per_day_rent_rate?: Prisma.FloatFieldUpdateOperationsInput | number
-  img_src?: Prisma.StringFieldUpdateOperationsInput | string
-  brand_id?: Prisma.StringFieldUpdateOperationsInput | string
-  create_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  update_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  perHourRentRate?: Prisma.FloatFieldUpdateOperationsInput | number
+  perDayRentRate?: Prisma.FloatFieldUpdateOperationsInput | number
+  imgSrc?: Prisma.StringFieldUpdateOperationsInput | string
+  brandId?: Prisma.StringFieldUpdateOperationsInput | string
+  createAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
-export type CarsCreateManyBrandInput = {
+export type CarsCreateManyBrandsInput = {
   id?: number
   name: string
-  per_hr_rent_rate: number
-  per_day_rent_rate: number
-  img_src: string
-  country_id: string
-  create_at?: Date | string
-  update_at?: Date | string | null
+  perHourRentRate: number
+  perDayRentRate: number
+  imgSrc: string
+  countryId: string
+  createAt?: Date | string
+  updateAt?: Date | string | null
 }
 
-export type CarsUpdateWithoutBrandInput = {
+export type CarsUpdateWithoutBrandsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  per_hr_rent_rate?: Prisma.FloatFieldUpdateOperationsInput | number
-  per_day_rent_rate?: Prisma.FloatFieldUpdateOperationsInput | number
-  img_src?: Prisma.StringFieldUpdateOperationsInput | string
-  create_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  update_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  carRentHistory?: Prisma.CarRentHistoryUpdateManyWithoutCarsNestedInput
-  country?: Prisma.CountryUpdateOneRequiredWithoutCarsNestedInput
+  perHourRentRate?: Prisma.FloatFieldUpdateOperationsInput | number
+  perDayRentRate?: Prisma.FloatFieldUpdateOperationsInput | number
+  imgSrc?: Prisma.StringFieldUpdateOperationsInput | string
+  createAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  carRentApproval?: Prisma.CarRentApprovalUpdateManyWithoutCarsNestedInput
+  countries?: Prisma.CountriesUpdateOneRequiredWithoutCarsNestedInput
 }
 
-export type CarsUncheckedUpdateWithoutBrandInput = {
+export type CarsUncheckedUpdateWithoutBrandsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  per_hr_rent_rate?: Prisma.FloatFieldUpdateOperationsInput | number
-  per_day_rent_rate?: Prisma.FloatFieldUpdateOperationsInput | number
-  img_src?: Prisma.StringFieldUpdateOperationsInput | string
-  country_id?: Prisma.StringFieldUpdateOperationsInput | string
-  create_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  update_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  carRentHistory?: Prisma.CarRentHistoryUncheckedUpdateManyWithoutCarsNestedInput
+  perHourRentRate?: Prisma.FloatFieldUpdateOperationsInput | number
+  perDayRentRate?: Prisma.FloatFieldUpdateOperationsInput | number
+  imgSrc?: Prisma.StringFieldUpdateOperationsInput | string
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  createAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  carRentApproval?: Prisma.CarRentApprovalUncheckedUpdateManyWithoutCarsNestedInput
 }
 
-export type CarsUncheckedUpdateManyWithoutBrandInput = {
+export type CarsUncheckedUpdateManyWithoutBrandsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  per_hr_rent_rate?: Prisma.FloatFieldUpdateOperationsInput | number
-  per_day_rent_rate?: Prisma.FloatFieldUpdateOperationsInput | number
-  img_src?: Prisma.StringFieldUpdateOperationsInput | string
-  country_id?: Prisma.StringFieldUpdateOperationsInput | string
-  create_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  update_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  perHourRentRate?: Prisma.FloatFieldUpdateOperationsInput | number
+  perDayRentRate?: Prisma.FloatFieldUpdateOperationsInput | number
+  imgSrc?: Prisma.StringFieldUpdateOperationsInput | string
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  createAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -857,11 +857,11 @@ export type CarsUncheckedUpdateManyWithoutBrandInput = {
  */
 
 export type CarsCountOutputType = {
-  carRentHistory: number
+  carRentApproval: number
 }
 
 export type CarsCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  carRentHistory?: boolean | CarsCountOutputTypeCountCarRentHistoryArgs
+  carRentApproval?: boolean | CarsCountOutputTypeCountCarRentApprovalArgs
 }
 
 /**
@@ -877,100 +877,100 @@ export type CarsCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
 /**
  * CarsCountOutputType without action
  */
-export type CarsCountOutputTypeCountCarRentHistoryArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.CarRentHistoryWhereInput
+export type CarsCountOutputTypeCountCarRentApprovalArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CarRentApprovalWhereInput
 }
 
 
 export type CarsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
-  per_hr_rent_rate?: boolean
-  per_day_rent_rate?: boolean
-  img_src?: boolean
-  country_id?: boolean
-  brand_id?: boolean
-  create_at?: boolean
-  update_at?: boolean
-  carRentHistory?: boolean | Prisma.Cars$carRentHistoryArgs<ExtArgs>
-  country?: boolean | Prisma.CountryDefaultArgs<ExtArgs>
-  brand?: boolean | Prisma.BrandDefaultArgs<ExtArgs>
+  perHourRentRate?: boolean
+  perDayRentRate?: boolean
+  imgSrc?: boolean
+  countryId?: boolean
+  brandId?: boolean
+  createAt?: boolean
+  updateAt?: boolean
+  carRentApproval?: boolean | Prisma.Cars$carRentApprovalArgs<ExtArgs>
+  countries?: boolean | Prisma.CountriesDefaultArgs<ExtArgs>
+  brands?: boolean | Prisma.BrandsDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.CarsCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["cars"]>
 
 export type CarsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
-  per_hr_rent_rate?: boolean
-  per_day_rent_rate?: boolean
-  img_src?: boolean
-  country_id?: boolean
-  brand_id?: boolean
-  create_at?: boolean
-  update_at?: boolean
-  country?: boolean | Prisma.CountryDefaultArgs<ExtArgs>
-  brand?: boolean | Prisma.BrandDefaultArgs<ExtArgs>
+  perHourRentRate?: boolean
+  perDayRentRate?: boolean
+  imgSrc?: boolean
+  countryId?: boolean
+  brandId?: boolean
+  createAt?: boolean
+  updateAt?: boolean
+  countries?: boolean | Prisma.CountriesDefaultArgs<ExtArgs>
+  brands?: boolean | Prisma.BrandsDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["cars"]>
 
 export type CarsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
-  per_hr_rent_rate?: boolean
-  per_day_rent_rate?: boolean
-  img_src?: boolean
-  country_id?: boolean
-  brand_id?: boolean
-  create_at?: boolean
-  update_at?: boolean
-  country?: boolean | Prisma.CountryDefaultArgs<ExtArgs>
-  brand?: boolean | Prisma.BrandDefaultArgs<ExtArgs>
+  perHourRentRate?: boolean
+  perDayRentRate?: boolean
+  imgSrc?: boolean
+  countryId?: boolean
+  brandId?: boolean
+  createAt?: boolean
+  updateAt?: boolean
+  countries?: boolean | Prisma.CountriesDefaultArgs<ExtArgs>
+  brands?: boolean | Prisma.BrandsDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["cars"]>
 
 export type CarsSelectScalar = {
   id?: boolean
   name?: boolean
-  per_hr_rent_rate?: boolean
-  per_day_rent_rate?: boolean
-  img_src?: boolean
-  country_id?: boolean
-  brand_id?: boolean
-  create_at?: boolean
-  update_at?: boolean
+  perHourRentRate?: boolean
+  perDayRentRate?: boolean
+  imgSrc?: boolean
+  countryId?: boolean
+  brandId?: boolean
+  createAt?: boolean
+  updateAt?: boolean
 }
 
-export type CarsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "per_hr_rent_rate" | "per_day_rent_rate" | "img_src" | "country_id" | "brand_id" | "create_at" | "update_at", ExtArgs["result"]["cars"]>
+export type CarsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "perHourRentRate" | "perDayRentRate" | "imgSrc" | "countryId" | "brandId" | "createAt" | "updateAt", ExtArgs["result"]["cars"]>
 export type CarsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  carRentHistory?: boolean | Prisma.Cars$carRentHistoryArgs<ExtArgs>
-  country?: boolean | Prisma.CountryDefaultArgs<ExtArgs>
-  brand?: boolean | Prisma.BrandDefaultArgs<ExtArgs>
+  carRentApproval?: boolean | Prisma.Cars$carRentApprovalArgs<ExtArgs>
+  countries?: boolean | Prisma.CountriesDefaultArgs<ExtArgs>
+  brands?: boolean | Prisma.BrandsDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.CarsCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CarsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  country?: boolean | Prisma.CountryDefaultArgs<ExtArgs>
-  brand?: boolean | Prisma.BrandDefaultArgs<ExtArgs>
+  countries?: boolean | Prisma.CountriesDefaultArgs<ExtArgs>
+  brands?: boolean | Prisma.BrandsDefaultArgs<ExtArgs>
 }
 export type CarsIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  country?: boolean | Prisma.CountryDefaultArgs<ExtArgs>
-  brand?: boolean | Prisma.BrandDefaultArgs<ExtArgs>
+  countries?: boolean | Prisma.CountriesDefaultArgs<ExtArgs>
+  brands?: boolean | Prisma.BrandsDefaultArgs<ExtArgs>
 }
 
 export type $CarsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Cars"
   objects: {
-    carRentHistory: Prisma.$CarRentHistoryPayload<ExtArgs>[]
-    country: Prisma.$CountryPayload<ExtArgs>
-    brand: Prisma.$BrandPayload<ExtArgs>
+    carRentApproval: Prisma.$CarRentApprovalPayload<ExtArgs>[]
+    countries: Prisma.$CountriesPayload<ExtArgs>
+    brands: Prisma.$BrandsPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     name: string
-    per_hr_rent_rate: number
-    per_day_rent_rate: number
-    img_src: string
-    country_id: string
-    brand_id: string
-    create_at: Date
-    update_at: Date | null
+    perHourRentRate: number
+    perDayRentRate: number
+    imgSrc: string
+    countryId: string
+    brandId: string
+    createAt: Date
+    updateAt: Date | null
   }, ExtArgs["result"]["cars"]>
   composites: {}
 }
@@ -1365,9 +1365,9 @@ readonly fields: CarsFieldRefs;
  */
 export interface Prisma__CarsClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  carRentHistory<T extends Prisma.Cars$carRentHistoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Cars$carRentHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CarRentHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  country<T extends Prisma.CountryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CountryDefaultArgs<ExtArgs>>): Prisma.Prisma__CountryClient<runtime.Types.Result.GetResult<Prisma.$CountryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  brand<T extends Prisma.BrandDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BrandDefaultArgs<ExtArgs>>): Prisma.Prisma__BrandClient<runtime.Types.Result.GetResult<Prisma.$BrandPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  carRentApproval<T extends Prisma.Cars$carRentApprovalArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Cars$carRentApprovalArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CarRentApprovalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  countries<T extends Prisma.CountriesDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CountriesDefaultArgs<ExtArgs>>): Prisma.Prisma__CountriesClient<runtime.Types.Result.GetResult<Prisma.$CountriesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  brands<T extends Prisma.BrandsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BrandsDefaultArgs<ExtArgs>>): Prisma.Prisma__BrandsClient<runtime.Types.Result.GetResult<Prisma.$BrandsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1399,13 +1399,13 @@ export interface Prisma__CarsClient<T, Null = never, ExtArgs extends runtime.Typ
 export interface CarsFieldRefs {
   readonly id: Prisma.FieldRef<"Cars", 'Int'>
   readonly name: Prisma.FieldRef<"Cars", 'String'>
-  readonly per_hr_rent_rate: Prisma.FieldRef<"Cars", 'Float'>
-  readonly per_day_rent_rate: Prisma.FieldRef<"Cars", 'Float'>
-  readonly img_src: Prisma.FieldRef<"Cars", 'String'>
-  readonly country_id: Prisma.FieldRef<"Cars", 'String'>
-  readonly brand_id: Prisma.FieldRef<"Cars", 'String'>
-  readonly create_at: Prisma.FieldRef<"Cars", 'DateTime'>
-  readonly update_at: Prisma.FieldRef<"Cars", 'DateTime'>
+  readonly perHourRentRate: Prisma.FieldRef<"Cars", 'Float'>
+  readonly perDayRentRate: Prisma.FieldRef<"Cars", 'Float'>
+  readonly imgSrc: Prisma.FieldRef<"Cars", 'String'>
+  readonly countryId: Prisma.FieldRef<"Cars", 'String'>
+  readonly brandId: Prisma.FieldRef<"Cars", 'String'>
+  readonly createAt: Prisma.FieldRef<"Cars", 'DateTime'>
+  readonly updateAt: Prisma.FieldRef<"Cars", 'DateTime'>
 }
     
 
@@ -1807,27 +1807,27 @@ export type CarsDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
- * Cars.carRentHistory
+ * Cars.carRentApproval
  */
-export type Cars$carRentHistoryArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Cars$carRentApprovalArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the CarRentHistory
+   * Select specific fields to fetch from the CarRentApproval
    */
-  select?: Prisma.CarRentHistorySelect<ExtArgs> | null
+  select?: Prisma.CarRentApprovalSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the CarRentHistory
+   * Omit specific fields from the CarRentApproval
    */
-  omit?: Prisma.CarRentHistoryOmit<ExtArgs> | null
+  omit?: Prisma.CarRentApprovalOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.CarRentHistoryInclude<ExtArgs> | null
-  where?: Prisma.CarRentHistoryWhereInput
-  orderBy?: Prisma.CarRentHistoryOrderByWithRelationInput | Prisma.CarRentHistoryOrderByWithRelationInput[]
-  cursor?: Prisma.CarRentHistoryWhereUniqueInput
+  include?: Prisma.CarRentApprovalInclude<ExtArgs> | null
+  where?: Prisma.CarRentApprovalWhereInput
+  orderBy?: Prisma.CarRentApprovalOrderByWithRelationInput | Prisma.CarRentApprovalOrderByWithRelationInput[]
+  cursor?: Prisma.CarRentApprovalWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.CarRentHistoryScalarFieldEnum | Prisma.CarRentHistoryScalarFieldEnum[]
+  distinct?: Prisma.CarRentApprovalScalarFieldEnum | Prisma.CarRentApprovalScalarFieldEnum[]
 }
 
 /**

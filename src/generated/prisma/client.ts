@@ -52,17 +52,22 @@ export type Users = Prisma.UsersModel
  */
 export type Cars = Prisma.CarsModel
 /**
- * Model CarRentHistory
+ * Model CarRentApproval
  * 
  */
-export type CarRentHistory = Prisma.CarRentHistoryModel
+export type CarRentApproval = Prisma.CarRentApprovalModel
 /**
- * Model Country
+ * Model Countries
  * 
  */
-export type Country = Prisma.CountryModel
+export type Countries = Prisma.CountriesModel
 /**
- * Model Brand
+ * Model Brands
  * 
  */
-export type Brand = Prisma.BrandModel
+export type Brands = Prisma.BrandsModel
+/**
+ * Model ApproveStatus
+ * 
+ */
+export type ApproveStatus = Prisma.ApproveStatusModel

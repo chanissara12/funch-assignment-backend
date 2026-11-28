@@ -53,9 +53,10 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   Users: 'Users',
   Cars: 'Cars',
-  CarRentHistory: 'CarRentHistory',
-  Country: 'Country',
-  Brand: 'Brand'
+  CarRentApproval: 'CarRentApproval',
+  Countries: 'Countries',
+  Brands: 'Brands',
+  ApproveStatus: 'ApproveStatus'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -88,48 +89,56 @@ export type UsersScalarFieldEnum = (typeof UsersScalarFieldEnum)[keyof typeof Us
 export const CarsScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  per_hr_rent_rate: 'per_hr_rent_rate',
-  per_day_rent_rate: 'per_day_rent_rate',
-  img_src: 'img_src',
-  country_id: 'country_id',
-  brand_id: 'brand_id',
-  create_at: 'create_at',
-  update_at: 'update_at'
+  perHourRentRate: 'perHourRentRate',
+  perDayRentRate: 'perDayRentRate',
+  imgSrc: 'imgSrc',
+  countryId: 'countryId',
+  brandId: 'brandId',
+  createAt: 'createAt',
+  updateAt: 'updateAt'
 } as const
 
 export type CarsScalarFieldEnum = (typeof CarsScalarFieldEnum)[keyof typeof CarsScalarFieldEnum]
 
 
-export const CarRentHistoryScalarFieldEnum = {
+export const CarRentApprovalScalarFieldEnum = {
   id: 'id',
-  car_id: 'car_id',
-  user_id: 'user_id',
-  start_date: 'start_date',
-  due_date: 'due_date',
-  hr: 'hr',
+  carId: 'carId',
+  userId: 'userId',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  hour: 'hour',
   day: 'day',
   price: 'price',
-  rent_at: 'rent_at',
-  is_approve: 'is_approve'
+  rentAt: 'rentAt',
+  approveStatusId: 'approveStatusId'
 } as const
 
-export type CarRentHistoryScalarFieldEnum = (typeof CarRentHistoryScalarFieldEnum)[keyof typeof CarRentHistoryScalarFieldEnum]
+export type CarRentApprovalScalarFieldEnum = (typeof CarRentApprovalScalarFieldEnum)[keyof typeof CarRentApprovalScalarFieldEnum]
 
 
-export const CountryScalarFieldEnum = {
+export const CountriesScalarFieldEnum = {
   id: 'id',
   name: 'name'
 } as const
 
-export type CountryScalarFieldEnum = (typeof CountryScalarFieldEnum)[keyof typeof CountryScalarFieldEnum]
+export type CountriesScalarFieldEnum = (typeof CountriesScalarFieldEnum)[keyof typeof CountriesScalarFieldEnum]
 
 
-export const BrandScalarFieldEnum = {
+export const BrandsScalarFieldEnum = {
   id: 'id',
   name: 'name'
 } as const
 
-export type BrandScalarFieldEnum = (typeof BrandScalarFieldEnum)[keyof typeof BrandScalarFieldEnum]
+export type BrandsScalarFieldEnum = (typeof BrandsScalarFieldEnum)[keyof typeof BrandsScalarFieldEnum]
+
+
+export const ApproveStatusScalarFieldEnum = {
+  id: 'id',
+  name: 'name'
+} as const
+
+export type ApproveStatusScalarFieldEnum = (typeof ApproveStatusScalarFieldEnum)[keyof typeof ApproveStatusScalarFieldEnum]
 
 
 export const SortOrder = {
