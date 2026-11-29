@@ -2,6 +2,7 @@ import { Controller, Get, Post, Body, Patch, Param, Delete, Request, UseGuards, 
 import { UsersService } from './users.service.js';
 import { Prisma } from '../generated/prisma/client.js';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
+import type { ChangeRoleDto } from './dtos/users.dto.js';
 
 @Controller('users')
 export class UsersController {
@@ -17,6 +18,11 @@ export class UsersController {
     return this.usersService.findAll();
   }
 
+  @Get('role')
+  findAllRole() {
+    return this.usersService.findAllRole();
+  }
+
   @UseGuards(JwtAuthGuard)
   @Get('profile')
   getProfile(@Request() req: any) {
@@ -28,20 +34,13 @@ export class UsersController {
     return this.usersService.findOne({ id });
   }
 
-  // @UseGuards(JwtAuthGuard)
-  // @Get('/profile')
-  // getProfile(@Request() req: any) {
-  //   const user = this.usersService.findByEmail(req.user.email);
-  //   return user
-  // }
+  @Patch('role')
+  changApprovalStatus(@Body() changeRoleDto: ChangeRoleDto) {
+    return this.usersService.changeRole(changeRoleDto);
+  }
 
-  // @Patch(':id')
-  // update(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto) {
-  //   return this.usersService.update(+id, updateUserDto);
-  // }
-
-  // @Delete(':id')
-  // remove(@Param('id') id: string) {
-  //   return this.usersService.remove(+id);
-  // }
+  @Delete(':id')
+  remove(@Param('id', ParseIntPipe) id: number) {
+    return this.usersService.remove({ id });
+  }
 }
