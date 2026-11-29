@@ -8,6 +8,20 @@ const pool = new Pool({ connectionString });
 const adapter = new PrismaPg(pool);
 const prisma = new PrismaClient({ adapter });
 async function main() {
+    //upsert role
+    const usersRoles = [
+        { id: "admin", name: "Admin" },
+        { id: "user", name: "User" },
+    ];
+
+    for (const usersRole of usersRoles) {
+        await prisma.usersRole.upsert({
+            where: { id: usersRole.id },
+            update: {},
+            create: usersRole,
+        });
+    }
+
     //upsert admin user
     await prisma.users.create({
         data: {
@@ -58,7 +72,7 @@ async function main() {
     ];
 
     for (const status of approveStatus) {
-        await prisma.approveStatus.upsert({
+        await prisma.approvalStatus.upsert({
             where: { id: status.id },
             update: {},
             create: status,

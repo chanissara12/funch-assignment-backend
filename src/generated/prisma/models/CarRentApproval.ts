@@ -54,7 +54,7 @@ export type CarRentApprovalMinAggregateOutputType = {
   day: number | null
   price: number | null
   rentAt: Date | null
-  approveStatusId: string | null
+  approvalStatusId: string | null
 }
 
 export type CarRentApprovalMaxAggregateOutputType = {
@@ -67,7 +67,7 @@ export type CarRentApprovalMaxAggregateOutputType = {
   day: number | null
   price: number | null
   rentAt: Date | null
-  approveStatusId: string | null
+  approvalStatusId: string | null
 }
 
 export type CarRentApprovalCountAggregateOutputType = {
@@ -80,7 +80,7 @@ export type CarRentApprovalCountAggregateOutputType = {
   day: number
   price: number
   rentAt: number
-  approveStatusId: number
+  approvalStatusId: number
   _all: number
 }
 
@@ -113,7 +113,7 @@ export type CarRentApprovalMinAggregateInputType = {
   day?: true
   price?: true
   rentAt?: true
-  approveStatusId?: true
+  approvalStatusId?: true
 }
 
 export type CarRentApprovalMaxAggregateInputType = {
@@ -126,7 +126,7 @@ export type CarRentApprovalMaxAggregateInputType = {
   day?: true
   price?: true
   rentAt?: true
-  approveStatusId?: true
+  approvalStatusId?: true
 }
 
 export type CarRentApprovalCountAggregateInputType = {
@@ -139,7 +139,7 @@ export type CarRentApprovalCountAggregateInputType = {
   day?: true
   price?: true
   rentAt?: true
-  approveStatusId?: true
+  approvalStatusId?: true
   _all?: true
 }
 
@@ -239,7 +239,7 @@ export type CarRentApprovalGroupByOutputType = {
   day: number
   price: number
   rentAt: Date
-  approveStatusId: string
+  approvalStatusId: string
   _count: CarRentApprovalCountAggregateOutputType | null
   _avg: CarRentApprovalAvgAggregateOutputType | null
   _sum: CarRentApprovalSumAggregateOutputType | null
@@ -275,10 +275,10 @@ export type CarRentApprovalWhereInput = {
   day?: Prisma.IntFilter<"CarRentApproval"> | number
   price?: Prisma.FloatFilter<"CarRentApproval"> | number
   rentAt?: Prisma.DateTimeFilter<"CarRentApproval"> | Date | string
-  approveStatusId?: Prisma.StringFilter<"CarRentApproval"> | string
+  approvalStatusId?: Prisma.StringFilter<"CarRentApproval"> | string
   cars?: Prisma.XOR<Prisma.CarsScalarRelationFilter, Prisma.CarsWhereInput>
   users?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.UsersWhereInput>
-  approveStatus?: Prisma.XOR<Prisma.ApproveStatusScalarRelationFilter, Prisma.ApproveStatusWhereInput>
+  approveStatus?: Prisma.XOR<Prisma.ApprovalStatusScalarRelationFilter, Prisma.ApprovalStatusWhereInput>
 }
 
 export type CarRentApprovalOrderByWithRelationInput = {
@@ -291,10 +291,10 @@ export type CarRentApprovalOrderByWithRelationInput = {
   day?: Prisma.SortOrder
   price?: Prisma.SortOrder
   rentAt?: Prisma.SortOrder
-  approveStatusId?: Prisma.SortOrder
+  approvalStatusId?: Prisma.SortOrder
   cars?: Prisma.CarsOrderByWithRelationInput
   users?: Prisma.UsersOrderByWithRelationInput
-  approveStatus?: Prisma.ApproveStatusOrderByWithRelationInput
+  approveStatus?: Prisma.ApprovalStatusOrderByWithRelationInput
 }
 
 export type CarRentApprovalWhereUniqueInput = Prisma.AtLeast<{
@@ -310,10 +310,10 @@ export type CarRentApprovalWhereUniqueInput = Prisma.AtLeast<{
   day?: Prisma.IntFilter<"CarRentApproval"> | number
   price?: Prisma.FloatFilter<"CarRentApproval"> | number
   rentAt?: Prisma.DateTimeFilter<"CarRentApproval"> | Date | string
-  approveStatusId?: Prisma.StringFilter<"CarRentApproval"> | string
+  approvalStatusId?: Prisma.StringFilter<"CarRentApproval"> | string
   cars?: Prisma.XOR<Prisma.CarsScalarRelationFilter, Prisma.CarsWhereInput>
   users?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.UsersWhereInput>
-  approveStatus?: Prisma.XOR<Prisma.ApproveStatusScalarRelationFilter, Prisma.ApproveStatusWhereInput>
+  approveStatus?: Prisma.XOR<Prisma.ApprovalStatusScalarRelationFilter, Prisma.ApprovalStatusWhereInput>
 }, "id">
 
 export type CarRentApprovalOrderByWithAggregationInput = {
@@ -326,7 +326,7 @@ export type CarRentApprovalOrderByWithAggregationInput = {
   day?: Prisma.SortOrder
   price?: Prisma.SortOrder
   rentAt?: Prisma.SortOrder
-  approveStatusId?: Prisma.SortOrder
+  approvalStatusId?: Prisma.SortOrder
   _count?: Prisma.CarRentApprovalCountOrderByAggregateInput
   _avg?: Prisma.CarRentApprovalAvgOrderByAggregateInput
   _max?: Prisma.CarRentApprovalMaxOrderByAggregateInput
@@ -347,7 +347,7 @@ export type CarRentApprovalScalarWhereWithAggregatesInput = {
   day?: Prisma.IntWithAggregatesFilter<"CarRentApproval"> | number
   price?: Prisma.FloatWithAggregatesFilter<"CarRentApproval"> | number
   rentAt?: Prisma.DateTimeWithAggregatesFilter<"CarRentApproval"> | Date | string
-  approveStatusId?: Prisma.StringWithAggregatesFilter<"CarRentApproval"> | string
+  approvalStatusId?: Prisma.StringWithAggregatesFilter<"CarRentApproval"> | string
 }
 
 export type CarRentApprovalCreateInput = {
@@ -359,7 +359,7 @@ export type CarRentApprovalCreateInput = {
   rentAt?: Date | string
   cars: Prisma.CarsCreateNestedOneWithoutCarRentApprovalInput
   users: Prisma.UsersCreateNestedOneWithoutCarRentApprovalInput
-  approveStatus: Prisma.ApproveStatusCreateNestedOneWithoutCarRentInput
+  approveStatus: Prisma.ApprovalStatusCreateNestedOneWithoutCarRentInput
 }
 
 export type CarRentApprovalUncheckedCreateInput = {
@@ -372,7 +372,7 @@ export type CarRentApprovalUncheckedCreateInput = {
   day: number
   price: number
   rentAt?: Date | string
-  approveStatusId: string
+  approvalStatusId: string
 }
 
 export type CarRentApprovalUpdateInput = {
@@ -384,7 +384,7 @@ export type CarRentApprovalUpdateInput = {
   rentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   cars?: Prisma.CarsUpdateOneRequiredWithoutCarRentApprovalNestedInput
   users?: Prisma.UsersUpdateOneRequiredWithoutCarRentApprovalNestedInput
-  approveStatus?: Prisma.ApproveStatusUpdateOneRequiredWithoutCarRentNestedInput
+  approveStatus?: Prisma.ApprovalStatusUpdateOneRequiredWithoutCarRentNestedInput
 }
 
 export type CarRentApprovalUncheckedUpdateInput = {
@@ -397,7 +397,7 @@ export type CarRentApprovalUncheckedUpdateInput = {
   day?: Prisma.IntFieldUpdateOperationsInput | number
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   rentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  approveStatusId?: Prisma.StringFieldUpdateOperationsInput | string
+  approvalStatusId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type CarRentApprovalCreateManyInput = {
@@ -410,7 +410,7 @@ export type CarRentApprovalCreateManyInput = {
   day: number
   price: number
   rentAt?: Date | string
-  approveStatusId: string
+  approvalStatusId: string
 }
 
 export type CarRentApprovalUpdateManyMutationInput = {
@@ -432,7 +432,7 @@ export type CarRentApprovalUncheckedUpdateManyInput = {
   day?: Prisma.IntFieldUpdateOperationsInput | number
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   rentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  approveStatusId?: Prisma.StringFieldUpdateOperationsInput | string
+  approvalStatusId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type CarRentApprovalListRelationFilter = {
@@ -455,7 +455,7 @@ export type CarRentApprovalCountOrderByAggregateInput = {
   day?: Prisma.SortOrder
   price?: Prisma.SortOrder
   rentAt?: Prisma.SortOrder
-  approveStatusId?: Prisma.SortOrder
+  approvalStatusId?: Prisma.SortOrder
 }
 
 export type CarRentApprovalAvgOrderByAggregateInput = {
@@ -477,7 +477,7 @@ export type CarRentApprovalMaxOrderByAggregateInput = {
   day?: Prisma.SortOrder
   price?: Prisma.SortOrder
   rentAt?: Prisma.SortOrder
-  approveStatusId?: Prisma.SortOrder
+  approvalStatusId?: Prisma.SortOrder
 }
 
 export type CarRentApprovalMinOrderByAggregateInput = {
@@ -490,7 +490,7 @@ export type CarRentApprovalMinOrderByAggregateInput = {
   day?: Prisma.SortOrder
   price?: Prisma.SortOrder
   rentAt?: Prisma.SortOrder
-  approveStatusId?: Prisma.SortOrder
+  approvalStatusId?: Prisma.SortOrder
 }
 
 export type CarRentApprovalSumOrderByAggregateInput = {
@@ -636,7 +636,7 @@ export type CarRentApprovalCreateWithoutUsersInput = {
   price: number
   rentAt?: Date | string
   cars: Prisma.CarsCreateNestedOneWithoutCarRentApprovalInput
-  approveStatus: Prisma.ApproveStatusCreateNestedOneWithoutCarRentInput
+  approveStatus: Prisma.ApprovalStatusCreateNestedOneWithoutCarRentInput
 }
 
 export type CarRentApprovalUncheckedCreateWithoutUsersInput = {
@@ -648,7 +648,7 @@ export type CarRentApprovalUncheckedCreateWithoutUsersInput = {
   day: number
   price: number
   rentAt?: Date | string
-  approveStatusId: string
+  approvalStatusId: string
 }
 
 export type CarRentApprovalCreateOrConnectWithoutUsersInput = {
@@ -690,7 +690,7 @@ export type CarRentApprovalScalarWhereInput = {
   day?: Prisma.IntFilter<"CarRentApproval"> | number
   price?: Prisma.FloatFilter<"CarRentApproval"> | number
   rentAt?: Prisma.DateTimeFilter<"CarRentApproval"> | Date | string
-  approveStatusId?: Prisma.StringFilter<"CarRentApproval"> | string
+  approvalStatusId?: Prisma.StringFilter<"CarRentApproval"> | string
 }
 
 export type CarRentApprovalCreateWithoutCarsInput = {
@@ -701,7 +701,7 @@ export type CarRentApprovalCreateWithoutCarsInput = {
   price: number
   rentAt?: Date | string
   users: Prisma.UsersCreateNestedOneWithoutCarRentApprovalInput
-  approveStatus: Prisma.ApproveStatusCreateNestedOneWithoutCarRentInput
+  approveStatus: Prisma.ApprovalStatusCreateNestedOneWithoutCarRentInput
 }
 
 export type CarRentApprovalUncheckedCreateWithoutCarsInput = {
@@ -713,7 +713,7 @@ export type CarRentApprovalUncheckedCreateWithoutCarsInput = {
   day: number
   price: number
   rentAt?: Date | string
-  approveStatusId: string
+  approvalStatusId: string
 }
 
 export type CarRentApprovalCreateOrConnectWithoutCarsInput = {
@@ -800,7 +800,7 @@ export type CarRentApprovalCreateManyUsersInput = {
   day: number
   price: number
   rentAt?: Date | string
-  approveStatusId: string
+  approvalStatusId: string
 }
 
 export type CarRentApprovalUpdateWithoutUsersInput = {
@@ -811,7 +811,7 @@ export type CarRentApprovalUpdateWithoutUsersInput = {
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   rentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   cars?: Prisma.CarsUpdateOneRequiredWithoutCarRentApprovalNestedInput
-  approveStatus?: Prisma.ApproveStatusUpdateOneRequiredWithoutCarRentNestedInput
+  approveStatus?: Prisma.ApprovalStatusUpdateOneRequiredWithoutCarRentNestedInput
 }
 
 export type CarRentApprovalUncheckedUpdateWithoutUsersInput = {
@@ -823,7 +823,7 @@ export type CarRentApprovalUncheckedUpdateWithoutUsersInput = {
   day?: Prisma.IntFieldUpdateOperationsInput | number
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   rentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  approveStatusId?: Prisma.StringFieldUpdateOperationsInput | string
+  approvalStatusId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type CarRentApprovalUncheckedUpdateManyWithoutUsersInput = {
@@ -835,7 +835,7 @@ export type CarRentApprovalUncheckedUpdateManyWithoutUsersInput = {
   day?: Prisma.IntFieldUpdateOperationsInput | number
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   rentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  approveStatusId?: Prisma.StringFieldUpdateOperationsInput | string
+  approvalStatusId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type CarRentApprovalCreateManyCarsInput = {
@@ -847,7 +847,7 @@ export type CarRentApprovalCreateManyCarsInput = {
   day: number
   price: number
   rentAt?: Date | string
-  approveStatusId: string
+  approvalStatusId: string
 }
 
 export type CarRentApprovalUpdateWithoutCarsInput = {
@@ -858,7 +858,7 @@ export type CarRentApprovalUpdateWithoutCarsInput = {
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   rentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UsersUpdateOneRequiredWithoutCarRentApprovalNestedInput
-  approveStatus?: Prisma.ApproveStatusUpdateOneRequiredWithoutCarRentNestedInput
+  approveStatus?: Prisma.ApprovalStatusUpdateOneRequiredWithoutCarRentNestedInput
 }
 
 export type CarRentApprovalUncheckedUpdateWithoutCarsInput = {
@@ -870,7 +870,7 @@ export type CarRentApprovalUncheckedUpdateWithoutCarsInput = {
   day?: Prisma.IntFieldUpdateOperationsInput | number
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   rentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  approveStatusId?: Prisma.StringFieldUpdateOperationsInput | string
+  approvalStatusId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type CarRentApprovalUncheckedUpdateManyWithoutCarsInput = {
@@ -882,7 +882,7 @@ export type CarRentApprovalUncheckedUpdateManyWithoutCarsInput = {
   day?: Prisma.IntFieldUpdateOperationsInput | number
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   rentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  approveStatusId?: Prisma.StringFieldUpdateOperationsInput | string
+  approvalStatusId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type CarRentApprovalCreateManyApproveStatusInput = {
@@ -944,10 +944,10 @@ export type CarRentApprovalSelect<ExtArgs extends runtime.Types.Extensions.Inter
   day?: boolean
   price?: boolean
   rentAt?: boolean
-  approveStatusId?: boolean
+  approvalStatusId?: boolean
   cars?: boolean | Prisma.CarsDefaultArgs<ExtArgs>
   users?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
-  approveStatus?: boolean | Prisma.ApproveStatusDefaultArgs<ExtArgs>
+  approveStatus?: boolean | Prisma.ApprovalStatusDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["carRentApproval"]>
 
 export type CarRentApprovalSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -960,10 +960,10 @@ export type CarRentApprovalSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   day?: boolean
   price?: boolean
   rentAt?: boolean
-  approveStatusId?: boolean
+  approvalStatusId?: boolean
   cars?: boolean | Prisma.CarsDefaultArgs<ExtArgs>
   users?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
-  approveStatus?: boolean | Prisma.ApproveStatusDefaultArgs<ExtArgs>
+  approveStatus?: boolean | Prisma.ApprovalStatusDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["carRentApproval"]>
 
 export type CarRentApprovalSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -976,10 +976,10 @@ export type CarRentApprovalSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   day?: boolean
   price?: boolean
   rentAt?: boolean
-  approveStatusId?: boolean
+  approvalStatusId?: boolean
   cars?: boolean | Prisma.CarsDefaultArgs<ExtArgs>
   users?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
-  approveStatus?: boolean | Prisma.ApproveStatusDefaultArgs<ExtArgs>
+  approveStatus?: boolean | Prisma.ApprovalStatusDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["carRentApproval"]>
 
 export type CarRentApprovalSelectScalar = {
@@ -992,24 +992,24 @@ export type CarRentApprovalSelectScalar = {
   day?: boolean
   price?: boolean
   rentAt?: boolean
-  approveStatusId?: boolean
+  approvalStatusId?: boolean
 }
 
-export type CarRentApprovalOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "carId" | "userId" | "startDate" | "endDate" | "hour" | "day" | "price" | "rentAt" | "approveStatusId", ExtArgs["result"]["carRentApproval"]>
+export type CarRentApprovalOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "carId" | "userId" | "startDate" | "endDate" | "hour" | "day" | "price" | "rentAt" | "approvalStatusId", ExtArgs["result"]["carRentApproval"]>
 export type CarRentApprovalInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   cars?: boolean | Prisma.CarsDefaultArgs<ExtArgs>
   users?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
-  approveStatus?: boolean | Prisma.ApproveStatusDefaultArgs<ExtArgs>
+  approveStatus?: boolean | Prisma.ApprovalStatusDefaultArgs<ExtArgs>
 }
 export type CarRentApprovalIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   cars?: boolean | Prisma.CarsDefaultArgs<ExtArgs>
   users?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
-  approveStatus?: boolean | Prisma.ApproveStatusDefaultArgs<ExtArgs>
+  approveStatus?: boolean | Prisma.ApprovalStatusDefaultArgs<ExtArgs>
 }
 export type CarRentApprovalIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   cars?: boolean | Prisma.CarsDefaultArgs<ExtArgs>
   users?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
-  approveStatus?: boolean | Prisma.ApproveStatusDefaultArgs<ExtArgs>
+  approveStatus?: boolean | Prisma.ApprovalStatusDefaultArgs<ExtArgs>
 }
 
 export type $CarRentApprovalPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1017,7 +1017,7 @@ export type $CarRentApprovalPayload<ExtArgs extends runtime.Types.Extensions.Int
   objects: {
     cars: Prisma.$CarsPayload<ExtArgs>
     users: Prisma.$UsersPayload<ExtArgs>
-    approveStatus: Prisma.$ApproveStatusPayload<ExtArgs>
+    approveStatus: Prisma.$ApprovalStatusPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1029,7 +1029,7 @@ export type $CarRentApprovalPayload<ExtArgs extends runtime.Types.Extensions.Int
     day: number
     price: number
     rentAt: Date
-    approveStatusId: string
+    approvalStatusId: string
   }, ExtArgs["result"]["carRentApproval"]>
   composites: {}
 }
@@ -1426,7 +1426,7 @@ export interface Prisma__CarRentApprovalClient<T, Null = never, ExtArgs extends 
   readonly [Symbol.toStringTag]: "PrismaPromise"
   cars<T extends Prisma.CarsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CarsDefaultArgs<ExtArgs>>): Prisma.Prisma__CarsClient<runtime.Types.Result.GetResult<Prisma.$CarsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   users<T extends Prisma.UsersDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UsersDefaultArgs<ExtArgs>>): Prisma.Prisma__UsersClient<runtime.Types.Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  approveStatus<T extends Prisma.ApproveStatusDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ApproveStatusDefaultArgs<ExtArgs>>): Prisma.Prisma__ApproveStatusClient<runtime.Types.Result.GetResult<Prisma.$ApproveStatusPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  approveStatus<T extends Prisma.ApprovalStatusDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ApprovalStatusDefaultArgs<ExtArgs>>): Prisma.Prisma__ApprovalStatusClient<runtime.Types.Result.GetResult<Prisma.$ApprovalStatusPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1465,7 +1465,7 @@ export interface CarRentApprovalFieldRefs {
   readonly day: Prisma.FieldRef<"CarRentApproval", 'Int'>
   readonly price: Prisma.FieldRef<"CarRentApproval", 'Float'>
   readonly rentAt: Prisma.FieldRef<"CarRentApproval", 'DateTime'>
-  readonly approveStatusId: Prisma.FieldRef<"CarRentApproval", 'String'>
+  readonly approvalStatusId: Prisma.FieldRef<"CarRentApproval", 'String'>
 }
     
 

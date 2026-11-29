@@ -43,7 +43,12 @@ export type Countries = Prisma.CountriesModel
  */
 export type Brands = Prisma.BrandsModel
 /**
- * Model ApproveStatus
+ * Model ApprovalStatus
  * 
  */
-export type ApproveStatus = Prisma.ApproveStatusModel
+export type ApprovalStatus = Prisma.ApprovalStatusModel
+/**
+ * Model UsersRole
+ * 
+ */
+export type UsersRole = Prisma.UsersRoleModel

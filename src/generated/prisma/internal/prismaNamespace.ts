@@ -402,7 +402,8 @@ export const ModelName = {
   CarRentApproval: 'CarRentApproval',
   Countries: 'Countries',
   Brands: 'Brands',
-  ApproveStatus: 'ApproveStatus'
+  ApprovalStatus: 'ApprovalStatus',
+  UsersRole: 'UsersRole'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -418,7 +419,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "users" | "cars" | "carRentApproval" | "countries" | "brands" | "approveStatus"
+    modelProps: "users" | "cars" | "carRentApproval" | "countries" | "brands" | "approvalStatus" | "usersRole"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -792,77 +793,151 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    ApproveStatus: {
-      payload: Prisma.$ApproveStatusPayload<ExtArgs>
-      fields: Prisma.ApproveStatusFieldRefs
+    ApprovalStatus: {
+      payload: Prisma.$ApprovalStatusPayload<ExtArgs>
+      fields: Prisma.ApprovalStatusFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.ApproveStatusFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApproveStatusPayload> | null
+          args: Prisma.ApprovalStatusFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApprovalStatusPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.ApproveStatusFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApproveStatusPayload>
+          args: Prisma.ApprovalStatusFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApprovalStatusPayload>
         }
         findFirst: {
-          args: Prisma.ApproveStatusFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApproveStatusPayload> | null
+          args: Prisma.ApprovalStatusFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApprovalStatusPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.ApproveStatusFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApproveStatusPayload>
+          args: Prisma.ApprovalStatusFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApprovalStatusPayload>
         }
         findMany: {
-          args: Prisma.ApproveStatusFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApproveStatusPayload>[]
+          args: Prisma.ApprovalStatusFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApprovalStatusPayload>[]
         }
         create: {
-          args: Prisma.ApproveStatusCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApproveStatusPayload>
+          args: Prisma.ApprovalStatusCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApprovalStatusPayload>
         }
         createMany: {
-          args: Prisma.ApproveStatusCreateManyArgs<ExtArgs>
+          args: Prisma.ApprovalStatusCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.ApproveStatusCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApproveStatusPayload>[]
+          args: Prisma.ApprovalStatusCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApprovalStatusPayload>[]
         }
         delete: {
-          args: Prisma.ApproveStatusDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApproveStatusPayload>
+          args: Prisma.ApprovalStatusDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApprovalStatusPayload>
         }
         update: {
-          args: Prisma.ApproveStatusUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApproveStatusPayload>
+          args: Prisma.ApprovalStatusUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApprovalStatusPayload>
         }
         deleteMany: {
-          args: Prisma.ApproveStatusDeleteManyArgs<ExtArgs>
+          args: Prisma.ApprovalStatusDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.ApproveStatusUpdateManyArgs<ExtArgs>
+          args: Prisma.ApprovalStatusUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.ApproveStatusUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApproveStatusPayload>[]
+          args: Prisma.ApprovalStatusUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApprovalStatusPayload>[]
         }
         upsert: {
-          args: Prisma.ApproveStatusUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApproveStatusPayload>
+          args: Prisma.ApprovalStatusUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApprovalStatusPayload>
         }
         aggregate: {
-          args: Prisma.ApproveStatusAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateApproveStatus>
+          args: Prisma.ApprovalStatusAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateApprovalStatus>
         }
         groupBy: {
-          args: Prisma.ApproveStatusGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ApproveStatusGroupByOutputType>[]
+          args: Prisma.ApprovalStatusGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ApprovalStatusGroupByOutputType>[]
         }
         count: {
-          args: Prisma.ApproveStatusCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ApproveStatusCountAggregateOutputType> | number
+          args: Prisma.ApprovalStatusCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ApprovalStatusCountAggregateOutputType> | number
+        }
+      }
+    }
+    UsersRole: {
+      payload: Prisma.$UsersRolePayload<ExtArgs>
+      fields: Prisma.UsersRoleFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.UsersRoleFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UsersRolePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.UsersRoleFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UsersRolePayload>
+        }
+        findFirst: {
+          args: Prisma.UsersRoleFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UsersRolePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.UsersRoleFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UsersRolePayload>
+        }
+        findMany: {
+          args: Prisma.UsersRoleFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UsersRolePayload>[]
+        }
+        create: {
+          args: Prisma.UsersRoleCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UsersRolePayload>
+        }
+        createMany: {
+          args: Prisma.UsersRoleCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.UsersRoleCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UsersRolePayload>[]
+        }
+        delete: {
+          args: Prisma.UsersRoleDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UsersRolePayload>
+        }
+        update: {
+          args: Prisma.UsersRoleUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UsersRolePayload>
+        }
+        deleteMany: {
+          args: Prisma.UsersRoleDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.UsersRoleUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.UsersRoleUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UsersRolePayload>[]
+        }
+        upsert: {
+          args: Prisma.UsersRoleUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UsersRolePayload>
+        }
+        aggregate: {
+          args: Prisma.UsersRoleAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateUsersRole>
+        }
+        groupBy: {
+          args: Prisma.UsersRoleGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UsersRoleGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.UsersRoleCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UsersRoleCountAggregateOutputType> | number
         }
       }
     }
@@ -941,7 +1016,7 @@ export const CarRentApprovalScalarFieldEnum = {
   day: 'day',
   price: 'price',
   rentAt: 'rentAt',
-  approveStatusId: 'approveStatusId'
+  approvalStatusId: 'approvalStatusId'
 } as const
 
 export type CarRentApprovalScalarFieldEnum = (typeof CarRentApprovalScalarFieldEnum)[keyof typeof CarRentApprovalScalarFieldEnum]
@@ -963,12 +1038,20 @@ export const BrandsScalarFieldEnum = {
 export type BrandsScalarFieldEnum = (typeof BrandsScalarFieldEnum)[keyof typeof BrandsScalarFieldEnum]
 
 
-export const ApproveStatusScalarFieldEnum = {
+export const ApprovalStatusScalarFieldEnum = {
   id: 'id',
   name: 'name'
 } as const
 
-export type ApproveStatusScalarFieldEnum = (typeof ApproveStatusScalarFieldEnum)[keyof typeof ApproveStatusScalarFieldEnum]
+export type ApprovalStatusScalarFieldEnum = (typeof ApprovalStatusScalarFieldEnum)[keyof typeof ApprovalStatusScalarFieldEnum]
+
+
+export const UsersRoleScalarFieldEnum = {
+  id: 'id',
+  name: 'name'
+} as const
+
+export type UsersRoleScalarFieldEnum = (typeof UsersRoleScalarFieldEnum)[keyof typeof UsersRoleScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1212,7 +1295,8 @@ export type GlobalOmitConfig = {
   carRentApproval?: Prisma.CarRentApprovalOmit
   countries?: Prisma.CountriesOmit
   brands?: Prisma.BrandsOmit
-  approveStatus?: Prisma.ApproveStatusOmit
+  approvalStatus?: Prisma.ApprovalStatusOmit
+  usersRole?: Prisma.UsersRoleOmit
 }
 
 /* Types for Logging */

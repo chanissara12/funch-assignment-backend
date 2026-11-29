@@ -217,6 +217,7 @@ export type UsersWhereInput = {
   password?: Prisma.StringFilter<"Users"> | string
   role?: Prisma.StringFilter<"Users"> | string
   carRentApproval?: Prisma.CarRentApprovalListRelationFilter
+  usersRole?: Prisma.XOR<Prisma.UsersRoleScalarRelationFilter, Prisma.UsersRoleWhereInput>
 }
 
 export type UsersOrderByWithRelationInput = {
@@ -226,19 +227,21 @@ export type UsersOrderByWithRelationInput = {
   password?: Prisma.SortOrder
   role?: Prisma.SortOrder
   carRentApproval?: Prisma.CarRentApprovalOrderByRelationAggregateInput
+  usersRole?: Prisma.UsersRoleOrderByWithRelationInput
 }
 
 export type UsersWhereUniqueInput = Prisma.AtLeast<{
   id?: number
+  email?: string
   AND?: Prisma.UsersWhereInput | Prisma.UsersWhereInput[]
   OR?: Prisma.UsersWhereInput[]
   NOT?: Prisma.UsersWhereInput | Prisma.UsersWhereInput[]
   name?: Prisma.StringFilter<"Users"> | string
-  email?: Prisma.StringFilter<"Users"> | string
   password?: Prisma.StringFilter<"Users"> | string
   role?: Prisma.StringFilter<"Users"> | string
   carRentApproval?: Prisma.CarRentApprovalListRelationFilter
-}, "id">
+  usersRole?: Prisma.XOR<Prisma.UsersRoleScalarRelationFilter, Prisma.UsersRoleWhereInput>
+}, "id" | "email">
 
 export type UsersOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -268,8 +271,8 @@ export type UsersCreateInput = {
   name: string
   email: string
   password: string
-  role?: string
   carRentApproval?: Prisma.CarRentApprovalCreateNestedManyWithoutUsersInput
+  usersRole?: Prisma.UsersRoleCreateNestedOneWithoutUsersInput
 }
 
 export type UsersUncheckedCreateInput = {
@@ -285,8 +288,8 @@ export type UsersUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
   carRentApproval?: Prisma.CarRentApprovalUpdateManyWithoutUsersNestedInput
+  usersRole?: Prisma.UsersRoleUpdateOneRequiredWithoutUsersNestedInput
 }
 
 export type UsersUncheckedUpdateInput = {
@@ -310,7 +313,6 @@ export type UsersUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type UsersUncheckedUpdateManyInput = {
@@ -358,6 +360,16 @@ export type UsersScalarRelationFilter = {
   isNot?: Prisma.UsersWhereInput
 }
 
+export type UsersListRelationFilter = {
+  every?: Prisma.UsersWhereInput
+  some?: Prisma.UsersWhereInput
+  none?: Prisma.UsersWhereInput
+}
+
+export type UsersOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
 export type StringFieldUpdateOperationsInput = {
   set?: string
 }
@@ -384,11 +396,53 @@ export type UsersUpdateOneRequiredWithoutCarRentApprovalNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UsersUpdateToOneWithWhereWithoutCarRentApprovalInput, Prisma.UsersUpdateWithoutCarRentApprovalInput>, Prisma.UsersUncheckedUpdateWithoutCarRentApprovalInput>
 }
 
+export type UsersCreateNestedManyWithoutUsersRoleInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutUsersRoleInput, Prisma.UsersUncheckedCreateWithoutUsersRoleInput> | Prisma.UsersCreateWithoutUsersRoleInput[] | Prisma.UsersUncheckedCreateWithoutUsersRoleInput[]
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutUsersRoleInput | Prisma.UsersCreateOrConnectWithoutUsersRoleInput[]
+  createMany?: Prisma.UsersCreateManyUsersRoleInputEnvelope
+  connect?: Prisma.UsersWhereUniqueInput | Prisma.UsersWhereUniqueInput[]
+}
+
+export type UsersUncheckedCreateNestedManyWithoutUsersRoleInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutUsersRoleInput, Prisma.UsersUncheckedCreateWithoutUsersRoleInput> | Prisma.UsersCreateWithoutUsersRoleInput[] | Prisma.UsersUncheckedCreateWithoutUsersRoleInput[]
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutUsersRoleInput | Prisma.UsersCreateOrConnectWithoutUsersRoleInput[]
+  createMany?: Prisma.UsersCreateManyUsersRoleInputEnvelope
+  connect?: Prisma.UsersWhereUniqueInput | Prisma.UsersWhereUniqueInput[]
+}
+
+export type UsersUpdateManyWithoutUsersRoleNestedInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutUsersRoleInput, Prisma.UsersUncheckedCreateWithoutUsersRoleInput> | Prisma.UsersCreateWithoutUsersRoleInput[] | Prisma.UsersUncheckedCreateWithoutUsersRoleInput[]
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutUsersRoleInput | Prisma.UsersCreateOrConnectWithoutUsersRoleInput[]
+  upsert?: Prisma.UsersUpsertWithWhereUniqueWithoutUsersRoleInput | Prisma.UsersUpsertWithWhereUniqueWithoutUsersRoleInput[]
+  createMany?: Prisma.UsersCreateManyUsersRoleInputEnvelope
+  set?: Prisma.UsersWhereUniqueInput | Prisma.UsersWhereUniqueInput[]
+  disconnect?: Prisma.UsersWhereUniqueInput | Prisma.UsersWhereUniqueInput[]
+  delete?: Prisma.UsersWhereUniqueInput | Prisma.UsersWhereUniqueInput[]
+  connect?: Prisma.UsersWhereUniqueInput | Prisma.UsersWhereUniqueInput[]
+  update?: Prisma.UsersUpdateWithWhereUniqueWithoutUsersRoleInput | Prisma.UsersUpdateWithWhereUniqueWithoutUsersRoleInput[]
+  updateMany?: Prisma.UsersUpdateManyWithWhereWithoutUsersRoleInput | Prisma.UsersUpdateManyWithWhereWithoutUsersRoleInput[]
+  deleteMany?: Prisma.UsersScalarWhereInput | Prisma.UsersScalarWhereInput[]
+}
+
+export type UsersUncheckedUpdateManyWithoutUsersRoleNestedInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutUsersRoleInput, Prisma.UsersUncheckedCreateWithoutUsersRoleInput> | Prisma.UsersCreateWithoutUsersRoleInput[] | Prisma.UsersUncheckedCreateWithoutUsersRoleInput[]
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutUsersRoleInput | Prisma.UsersCreateOrConnectWithoutUsersRoleInput[]
+  upsert?: Prisma.UsersUpsertWithWhereUniqueWithoutUsersRoleInput | Prisma.UsersUpsertWithWhereUniqueWithoutUsersRoleInput[]
+  createMany?: Prisma.UsersCreateManyUsersRoleInputEnvelope
+  set?: Prisma.UsersWhereUniqueInput | Prisma.UsersWhereUniqueInput[]
+  disconnect?: Prisma.UsersWhereUniqueInput | Prisma.UsersWhereUniqueInput[]
+  delete?: Prisma.UsersWhereUniqueInput | Prisma.UsersWhereUniqueInput[]
+  connect?: Prisma.UsersWhereUniqueInput | Prisma.UsersWhereUniqueInput[]
+  update?: Prisma.UsersUpdateWithWhereUniqueWithoutUsersRoleInput | Prisma.UsersUpdateWithWhereUniqueWithoutUsersRoleInput[]
+  updateMany?: Prisma.UsersUpdateManyWithWhereWithoutUsersRoleInput | Prisma.UsersUpdateManyWithWhereWithoutUsersRoleInput[]
+  deleteMany?: Prisma.UsersScalarWhereInput | Prisma.UsersScalarWhereInput[]
+}
+
 export type UsersCreateWithoutCarRentApprovalInput = {
   name: string
   email: string
   password: string
-  role?: string
+  usersRole?: Prisma.UsersRoleCreateNestedOneWithoutUsersInput
 }
 
 export type UsersUncheckedCreateWithoutCarRentApprovalInput = {
@@ -419,7 +473,7 @@ export type UsersUpdateWithoutCarRentApprovalInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  usersRole?: Prisma.UsersRoleUpdateOneRequiredWithoutUsersNestedInput
 }
 
 export type UsersUncheckedUpdateWithoutCarRentApprovalInput = {
@@ -428,6 +482,87 @@ export type UsersUncheckedUpdateWithoutCarRentApprovalInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type UsersCreateWithoutUsersRoleInput = {
+  name: string
+  email: string
+  password: string
+  carRentApproval?: Prisma.CarRentApprovalCreateNestedManyWithoutUsersInput
+}
+
+export type UsersUncheckedCreateWithoutUsersRoleInput = {
+  id?: number
+  name: string
+  email: string
+  password: string
+  carRentApproval?: Prisma.CarRentApprovalUncheckedCreateNestedManyWithoutUsersInput
+}
+
+export type UsersCreateOrConnectWithoutUsersRoleInput = {
+  where: Prisma.UsersWhereUniqueInput
+  create: Prisma.XOR<Prisma.UsersCreateWithoutUsersRoleInput, Prisma.UsersUncheckedCreateWithoutUsersRoleInput>
+}
+
+export type UsersCreateManyUsersRoleInputEnvelope = {
+  data: Prisma.UsersCreateManyUsersRoleInput | Prisma.UsersCreateManyUsersRoleInput[]
+  skipDuplicates?: boolean
+}
+
+export type UsersUpsertWithWhereUniqueWithoutUsersRoleInput = {
+  where: Prisma.UsersWhereUniqueInput
+  update: Prisma.XOR<Prisma.UsersUpdateWithoutUsersRoleInput, Prisma.UsersUncheckedUpdateWithoutUsersRoleInput>
+  create: Prisma.XOR<Prisma.UsersCreateWithoutUsersRoleInput, Prisma.UsersUncheckedCreateWithoutUsersRoleInput>
+}
+
+export type UsersUpdateWithWhereUniqueWithoutUsersRoleInput = {
+  where: Prisma.UsersWhereUniqueInput
+  data: Prisma.XOR<Prisma.UsersUpdateWithoutUsersRoleInput, Prisma.UsersUncheckedUpdateWithoutUsersRoleInput>
+}
+
+export type UsersUpdateManyWithWhereWithoutUsersRoleInput = {
+  where: Prisma.UsersScalarWhereInput
+  data: Prisma.XOR<Prisma.UsersUpdateManyMutationInput, Prisma.UsersUncheckedUpdateManyWithoutUsersRoleInput>
+}
+
+export type UsersScalarWhereInput = {
+  AND?: Prisma.UsersScalarWhereInput | Prisma.UsersScalarWhereInput[]
+  OR?: Prisma.UsersScalarWhereInput[]
+  NOT?: Prisma.UsersScalarWhereInput | Prisma.UsersScalarWhereInput[]
+  id?: Prisma.IntFilter<"Users"> | number
+  name?: Prisma.StringFilter<"Users"> | string
+  email?: Prisma.StringFilter<"Users"> | string
+  password?: Prisma.StringFilter<"Users"> | string
+  role?: Prisma.StringFilter<"Users"> | string
+}
+
+export type UsersCreateManyUsersRoleInput = {
+  id?: number
+  name: string
+  email: string
+  password: string
+}
+
+export type UsersUpdateWithoutUsersRoleInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  carRentApproval?: Prisma.CarRentApprovalUpdateManyWithoutUsersNestedInput
+}
+
+export type UsersUncheckedUpdateWithoutUsersRoleInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  carRentApproval?: Prisma.CarRentApprovalUncheckedUpdateManyWithoutUsersNestedInput
+}
+
+export type UsersUncheckedUpdateManyWithoutUsersRoleInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 
@@ -468,6 +603,7 @@ export type UsersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   password?: boolean
   role?: boolean
   carRentApproval?: boolean | Prisma.Users$carRentApprovalArgs<ExtArgs>
+  usersRole?: boolean | Prisma.UsersRoleDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.UsersCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["users"]>
 
@@ -477,6 +613,7 @@ export type UsersSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   email?: boolean
   password?: boolean
   role?: boolean
+  usersRole?: boolean | Prisma.UsersRoleDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["users"]>
 
 export type UsersSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -485,6 +622,7 @@ export type UsersSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   email?: boolean
   password?: boolean
   role?: boolean
+  usersRole?: boolean | Prisma.UsersRoleDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["users"]>
 
 export type UsersSelectScalar = {
@@ -498,15 +636,21 @@ export type UsersSelectScalar = {
 export type UsersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "password" | "role", ExtArgs["result"]["users"]>
 export type UsersInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   carRentApproval?: boolean | Prisma.Users$carRentApprovalArgs<ExtArgs>
+  usersRole?: boolean | Prisma.UsersRoleDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.UsersCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type UsersIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type UsersIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type UsersIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  usersRole?: boolean | Prisma.UsersRoleDefaultArgs<ExtArgs>
+}
+export type UsersIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  usersRole?: boolean | Prisma.UsersRoleDefaultArgs<ExtArgs>
+}
 
 export type $UsersPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Users"
   objects: {
     carRentApproval: Prisma.$CarRentApprovalPayload<ExtArgs>[]
+    usersRole: Prisma.$UsersRolePayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -909,6 +1053,7 @@ readonly fields: UsersFieldRefs;
 export interface Prisma__UsersClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   carRentApproval<T extends Prisma.Users$carRentApprovalArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$carRentApprovalArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CarRentApprovalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  usersRole<T extends Prisma.UsersRoleDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UsersRoleDefaultArgs<ExtArgs>>): Prisma.Prisma__UsersRoleClient<runtime.Types.Result.GetResult<Prisma.$UsersRolePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1197,6 +1342,10 @@ export type UsersCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extension
    */
   data: Prisma.UsersCreateManyInput | Prisma.UsersCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UsersIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1267,6 +1416,10 @@ export type UsersUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extension
    * Limit how many Users to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UsersIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

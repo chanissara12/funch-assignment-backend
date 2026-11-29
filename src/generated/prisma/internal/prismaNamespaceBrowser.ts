@@ -56,7 +56,8 @@ export const ModelName = {
   CarRentApproval: 'CarRentApproval',
   Countries: 'Countries',
   Brands: 'Brands',
-  ApproveStatus: 'ApproveStatus'
+  ApprovalStatus: 'ApprovalStatus',
+  UsersRole: 'UsersRole'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -111,7 +112,7 @@ export const CarRentApprovalScalarFieldEnum = {
   day: 'day',
   price: 'price',
   rentAt: 'rentAt',
-  approveStatusId: 'approveStatusId'
+  approvalStatusId: 'approvalStatusId'
 } as const
 
 export type CarRentApprovalScalarFieldEnum = (typeof CarRentApprovalScalarFieldEnum)[keyof typeof CarRentApprovalScalarFieldEnum]
@@ -133,12 +134,20 @@ export const BrandsScalarFieldEnum = {
 export type BrandsScalarFieldEnum = (typeof BrandsScalarFieldEnum)[keyof typeof BrandsScalarFieldEnum]
 
 
-export const ApproveStatusScalarFieldEnum = {
+export const ApprovalStatusScalarFieldEnum = {
   id: 'id',
   name: 'name'
 } as const
 
-export type ApproveStatusScalarFieldEnum = (typeof ApproveStatusScalarFieldEnum)[keyof typeof ApproveStatusScalarFieldEnum]
+export type ApprovalStatusScalarFieldEnum = (typeof ApprovalStatusScalarFieldEnum)[keyof typeof ApprovalStatusScalarFieldEnum]
+
+
+export const UsersRoleScalarFieldEnum = {
+  id: 'id',
+  name: 'name'
+} as const
+
+export type UsersRoleScalarFieldEnum = (typeof UsersRoleScalarFieldEnum)[keyof typeof UsersRoleScalarFieldEnum]
 
 
 export const SortOrder = {

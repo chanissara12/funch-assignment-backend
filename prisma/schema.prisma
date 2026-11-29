@@ -20,6 +20,7 @@ model Users {
   role String @default("user")
   
   carRentApproval CarRentApproval[]
+  usersRole UsersRole @relation(fields: [role], references: [id])
 }
 
 model Cars {
@@ -48,11 +49,11 @@ model CarRentApproval {
   day Int
   price Float
   rentAt DateTime @default(now())
-  approveStatusId String
+  approvalStatusId String
 
   cars Cars @relation(fields: [carId], references: [id])
   users Users @relation(fields: [userId], references: [id])
-  approveStatus ApproveStatus @relation(fields: [approveStatusId], references: [id])
+  approveStatus ApprovalStatus @relation(fields: [approvalStatusId], references: [id])
 }
 
 model Countries {
@@ -69,9 +70,16 @@ model Brands {
   cars Cars[]
 }
 
-model ApproveStatus {
+model ApprovalStatus {
   id String @id
   name String
 
   carRent CarRentApproval[]
+}
+
+model UsersRole {
+  id String @id
+  name String
+
+  users Users[]
 }
