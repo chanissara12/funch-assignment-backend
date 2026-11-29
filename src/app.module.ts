@@ -8,6 +8,7 @@ import { ConfigModule } from '@nestjs/config';
 import { UsersModule } from './users/users.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { AuthenticationModule } from '@nestjs/authentication';
+import { RentModule } from './rent/rent.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -30,7 +31,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     CarsModule,
     PrismaModule,
     UsersModule,
-    AuthModule
+    AuthModule,
+    RentModule
   ],
   controllers: [AppController],
   providers: [AppService],
