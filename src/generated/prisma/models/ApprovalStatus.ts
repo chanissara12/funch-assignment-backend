@@ -195,25 +195,25 @@ export type ApprovalStatusScalarWhereWithAggregatesInput = {
 export type ApprovalStatusCreateInput = {
   id: string
   name: string
-  carRent?: Prisma.CarRentApprovalCreateNestedManyWithoutApproveStatusInput
+  carRent?: Prisma.CarRentApprovalCreateNestedManyWithoutApprovalStatusInput
 }
 
 export type ApprovalStatusUncheckedCreateInput = {
   id: string
   name: string
-  carRent?: Prisma.CarRentApprovalUncheckedCreateNestedManyWithoutApproveStatusInput
+  carRent?: Prisma.CarRentApprovalUncheckedCreateNestedManyWithoutApprovalStatusInput
 }
 
 export type ApprovalStatusUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  carRent?: Prisma.CarRentApprovalUpdateManyWithoutApproveStatusNestedInput
+  carRent?: Prisma.CarRentApprovalUpdateManyWithoutApprovalStatusNestedInput
 }
 
 export type ApprovalStatusUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  carRent?: Prisma.CarRentApprovalUncheckedUpdateManyWithoutApproveStatusNestedInput
+  carRent?: Prisma.CarRentApprovalUncheckedUpdateManyWithoutApprovalStatusNestedInput
 }
 
 export type ApprovalStatusCreateManyInput = {

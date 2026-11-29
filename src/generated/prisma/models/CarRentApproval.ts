@@ -278,7 +278,7 @@ export type CarRentApprovalWhereInput = {
   approvalStatusId?: Prisma.StringFilter<"CarRentApproval"> | string
   cars?: Prisma.XOR<Prisma.CarsScalarRelationFilter, Prisma.CarsWhereInput>
   users?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.UsersWhereInput>
-  approveStatus?: Prisma.XOR<Prisma.ApprovalStatusScalarRelationFilter, Prisma.ApprovalStatusWhereInput>
+  approvalStatus?: Prisma.XOR<Prisma.ApprovalStatusScalarRelationFilter, Prisma.ApprovalStatusWhereInput>
 }
 
 export type CarRentApprovalOrderByWithRelationInput = {
@@ -294,7 +294,7 @@ export type CarRentApprovalOrderByWithRelationInput = {
   approvalStatusId?: Prisma.SortOrder
   cars?: Prisma.CarsOrderByWithRelationInput
   users?: Prisma.UsersOrderByWithRelationInput
-  approveStatus?: Prisma.ApprovalStatusOrderByWithRelationInput
+  approvalStatus?: Prisma.ApprovalStatusOrderByWithRelationInput
 }
 
 export type CarRentApprovalWhereUniqueInput = Prisma.AtLeast<{
@@ -313,7 +313,7 @@ export type CarRentApprovalWhereUniqueInput = Prisma.AtLeast<{
   approvalStatusId?: Prisma.StringFilter<"CarRentApproval"> | string
   cars?: Prisma.XOR<Prisma.CarsScalarRelationFilter, Prisma.CarsWhereInput>
   users?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.UsersWhereInput>
-  approveStatus?: Prisma.XOR<Prisma.ApprovalStatusScalarRelationFilter, Prisma.ApprovalStatusWhereInput>
+  approvalStatus?: Prisma.XOR<Prisma.ApprovalStatusScalarRelationFilter, Prisma.ApprovalStatusWhereInput>
 }, "id">
 
 export type CarRentApprovalOrderByWithAggregationInput = {
@@ -359,7 +359,7 @@ export type CarRentApprovalCreateInput = {
   rentAt?: Date | string
   cars: Prisma.CarsCreateNestedOneWithoutCarRentApprovalInput
   users: Prisma.UsersCreateNestedOneWithoutCarRentApprovalInput
-  approveStatus: Prisma.ApprovalStatusCreateNestedOneWithoutCarRentInput
+  approvalStatus: Prisma.ApprovalStatusCreateNestedOneWithoutCarRentInput
 }
 
 export type CarRentApprovalUncheckedCreateInput = {
@@ -384,7 +384,7 @@ export type CarRentApprovalUpdateInput = {
   rentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   cars?: Prisma.CarsUpdateOneRequiredWithoutCarRentApprovalNestedInput
   users?: Prisma.UsersUpdateOneRequiredWithoutCarRentApprovalNestedInput
-  approveStatus?: Prisma.ApprovalStatusUpdateOneRequiredWithoutCarRentNestedInput
+  approvalStatus?: Prisma.ApprovalStatusUpdateOneRequiredWithoutCarRentNestedInput
 }
 
 export type CarRentApprovalUncheckedUpdateInput = {
@@ -586,45 +586,45 @@ export type CarRentApprovalUncheckedUpdateManyWithoutCarsNestedInput = {
   deleteMany?: Prisma.CarRentApprovalScalarWhereInput | Prisma.CarRentApprovalScalarWhereInput[]
 }
 
-export type CarRentApprovalCreateNestedManyWithoutApproveStatusInput = {
-  create?: Prisma.XOR<Prisma.CarRentApprovalCreateWithoutApproveStatusInput, Prisma.CarRentApprovalUncheckedCreateWithoutApproveStatusInput> | Prisma.CarRentApprovalCreateWithoutApproveStatusInput[] | Prisma.CarRentApprovalUncheckedCreateWithoutApproveStatusInput[]
-  connectOrCreate?: Prisma.CarRentApprovalCreateOrConnectWithoutApproveStatusInput | Prisma.CarRentApprovalCreateOrConnectWithoutApproveStatusInput[]
-  createMany?: Prisma.CarRentApprovalCreateManyApproveStatusInputEnvelope
+export type CarRentApprovalCreateNestedManyWithoutApprovalStatusInput = {
+  create?: Prisma.XOR<Prisma.CarRentApprovalCreateWithoutApprovalStatusInput, Prisma.CarRentApprovalUncheckedCreateWithoutApprovalStatusInput> | Prisma.CarRentApprovalCreateWithoutApprovalStatusInput[] | Prisma.CarRentApprovalUncheckedCreateWithoutApprovalStatusInput[]
+  connectOrCreate?: Prisma.CarRentApprovalCreateOrConnectWithoutApprovalStatusInput | Prisma.CarRentApprovalCreateOrConnectWithoutApprovalStatusInput[]
+  createMany?: Prisma.CarRentApprovalCreateManyApprovalStatusInputEnvelope
   connect?: Prisma.CarRentApprovalWhereUniqueInput | Prisma.CarRentApprovalWhereUniqueInput[]
 }
 
-export type CarRentApprovalUncheckedCreateNestedManyWithoutApproveStatusInput = {
-  create?: Prisma.XOR<Prisma.CarRentApprovalCreateWithoutApproveStatusInput, Prisma.CarRentApprovalUncheckedCreateWithoutApproveStatusInput> | Prisma.CarRentApprovalCreateWithoutApproveStatusInput[] | Prisma.CarRentApprovalUncheckedCreateWithoutApproveStatusInput[]
-  connectOrCreate?: Prisma.CarRentApprovalCreateOrConnectWithoutApproveStatusInput | Prisma.CarRentApprovalCreateOrConnectWithoutApproveStatusInput[]
-  createMany?: Prisma.CarRentApprovalCreateManyApproveStatusInputEnvelope
+export type CarRentApprovalUncheckedCreateNestedManyWithoutApprovalStatusInput = {
+  create?: Prisma.XOR<Prisma.CarRentApprovalCreateWithoutApprovalStatusInput, Prisma.CarRentApprovalUncheckedCreateWithoutApprovalStatusInput> | Prisma.CarRentApprovalCreateWithoutApprovalStatusInput[] | Prisma.CarRentApprovalUncheckedCreateWithoutApprovalStatusInput[]
+  connectOrCreate?: Prisma.CarRentApprovalCreateOrConnectWithoutApprovalStatusInput | Prisma.CarRentApprovalCreateOrConnectWithoutApprovalStatusInput[]
+  createMany?: Prisma.CarRentApprovalCreateManyApprovalStatusInputEnvelope
   connect?: Prisma.CarRentApprovalWhereUniqueInput | Prisma.CarRentApprovalWhereUniqueInput[]
 }
 
-export type CarRentApprovalUpdateManyWithoutApproveStatusNestedInput = {
-  create?: Prisma.XOR<Prisma.CarRentApprovalCreateWithoutApproveStatusInput, Prisma.CarRentApprovalUncheckedCreateWithoutApproveStatusInput> | Prisma.CarRentApprovalCreateWithoutApproveStatusInput[] | Prisma.CarRentApprovalUncheckedCreateWithoutApproveStatusInput[]
-  connectOrCreate?: Prisma.CarRentApprovalCreateOrConnectWithoutApproveStatusInput | Prisma.CarRentApprovalCreateOrConnectWithoutApproveStatusInput[]
-  upsert?: Prisma.CarRentApprovalUpsertWithWhereUniqueWithoutApproveStatusInput | Prisma.CarRentApprovalUpsertWithWhereUniqueWithoutApproveStatusInput[]
-  createMany?: Prisma.CarRentApprovalCreateManyApproveStatusInputEnvelope
+export type CarRentApprovalUpdateManyWithoutApprovalStatusNestedInput = {
+  create?: Prisma.XOR<Prisma.CarRentApprovalCreateWithoutApprovalStatusInput, Prisma.CarRentApprovalUncheckedCreateWithoutApprovalStatusInput> | Prisma.CarRentApprovalCreateWithoutApprovalStatusInput[] | Prisma.CarRentApprovalUncheckedCreateWithoutApprovalStatusInput[]
+  connectOrCreate?: Prisma.CarRentApprovalCreateOrConnectWithoutApprovalStatusInput | Prisma.CarRentApprovalCreateOrConnectWithoutApprovalStatusInput[]
+  upsert?: Prisma.CarRentApprovalUpsertWithWhereUniqueWithoutApprovalStatusInput | Prisma.CarRentApprovalUpsertWithWhereUniqueWithoutApprovalStatusInput[]
+  createMany?: Prisma.CarRentApprovalCreateManyApprovalStatusInputEnvelope
   set?: Prisma.CarRentApprovalWhereUniqueInput | Prisma.CarRentApprovalWhereUniqueInput[]
   disconnect?: Prisma.CarRentApprovalWhereUniqueInput | Prisma.CarRentApprovalWhereUniqueInput[]
   delete?: Prisma.CarRentApprovalWhereUniqueInput | Prisma.CarRentApprovalWhereUniqueInput[]
   connect?: Prisma.CarRentApprovalWhereUniqueInput | Prisma.CarRentApprovalWhereUniqueInput[]
-  update?: Prisma.CarRentApprovalUpdateWithWhereUniqueWithoutApproveStatusInput | Prisma.CarRentApprovalUpdateWithWhereUniqueWithoutApproveStatusInput[]
-  updateMany?: Prisma.CarRentApprovalUpdateManyWithWhereWithoutApproveStatusInput | Prisma.CarRentApprovalUpdateManyWithWhereWithoutApproveStatusInput[]
+  update?: Prisma.CarRentApprovalUpdateWithWhereUniqueWithoutApprovalStatusInput | Prisma.CarRentApprovalUpdateWithWhereUniqueWithoutApprovalStatusInput[]
+  updateMany?: Prisma.CarRentApprovalUpdateManyWithWhereWithoutApprovalStatusInput | Prisma.CarRentApprovalUpdateManyWithWhereWithoutApprovalStatusInput[]
   deleteMany?: Prisma.CarRentApprovalScalarWhereInput | Prisma.CarRentApprovalScalarWhereInput[]
 }
 
-export type CarRentApprovalUncheckedUpdateManyWithoutApproveStatusNestedInput = {
-  create?: Prisma.XOR<Prisma.CarRentApprovalCreateWithoutApproveStatusInput, Prisma.CarRentApprovalUncheckedCreateWithoutApproveStatusInput> | Prisma.CarRentApprovalCreateWithoutApproveStatusInput[] | Prisma.CarRentApprovalUncheckedCreateWithoutApproveStatusInput[]
-  connectOrCreate?: Prisma.CarRentApprovalCreateOrConnectWithoutApproveStatusInput | Prisma.CarRentApprovalCreateOrConnectWithoutApproveStatusInput[]
-  upsert?: Prisma.CarRentApprovalUpsertWithWhereUniqueWithoutApproveStatusInput | Prisma.CarRentApprovalUpsertWithWhereUniqueWithoutApproveStatusInput[]
-  createMany?: Prisma.CarRentApprovalCreateManyApproveStatusInputEnvelope
+export type CarRentApprovalUncheckedUpdateManyWithoutApprovalStatusNestedInput = {
+  create?: Prisma.XOR<Prisma.CarRentApprovalCreateWithoutApprovalStatusInput, Prisma.CarRentApprovalUncheckedCreateWithoutApprovalStatusInput> | Prisma.CarRentApprovalCreateWithoutApprovalStatusInput[] | Prisma.CarRentApprovalUncheckedCreateWithoutApprovalStatusInput[]
+  connectOrCreate?: Prisma.CarRentApprovalCreateOrConnectWithoutApprovalStatusInput | Prisma.CarRentApprovalCreateOrConnectWithoutApprovalStatusInput[]
+  upsert?: Prisma.CarRentApprovalUpsertWithWhereUniqueWithoutApprovalStatusInput | Prisma.CarRentApprovalUpsertWithWhereUniqueWithoutApprovalStatusInput[]
+  createMany?: Prisma.CarRentApprovalCreateManyApprovalStatusInputEnvelope
   set?: Prisma.CarRentApprovalWhereUniqueInput | Prisma.CarRentApprovalWhereUniqueInput[]
   disconnect?: Prisma.CarRentApprovalWhereUniqueInput | Prisma.CarRentApprovalWhereUniqueInput[]
   delete?: Prisma.CarRentApprovalWhereUniqueInput | Prisma.CarRentApprovalWhereUniqueInput[]
   connect?: Prisma.CarRentApprovalWhereUniqueInput | Prisma.CarRentApprovalWhereUniqueInput[]
-  update?: Prisma.CarRentApprovalUpdateWithWhereUniqueWithoutApproveStatusInput | Prisma.CarRentApprovalUpdateWithWhereUniqueWithoutApproveStatusInput[]
-  updateMany?: Prisma.CarRentApprovalUpdateManyWithWhereWithoutApproveStatusInput | Prisma.CarRentApprovalUpdateManyWithWhereWithoutApproveStatusInput[]
+  update?: Prisma.CarRentApprovalUpdateWithWhereUniqueWithoutApprovalStatusInput | Prisma.CarRentApprovalUpdateWithWhereUniqueWithoutApprovalStatusInput[]
+  updateMany?: Prisma.CarRentApprovalUpdateManyWithWhereWithoutApprovalStatusInput | Prisma.CarRentApprovalUpdateManyWithWhereWithoutApprovalStatusInput[]
   deleteMany?: Prisma.CarRentApprovalScalarWhereInput | Prisma.CarRentApprovalScalarWhereInput[]
 }
 
@@ -636,7 +636,7 @@ export type CarRentApprovalCreateWithoutUsersInput = {
   price: number
   rentAt?: Date | string
   cars: Prisma.CarsCreateNestedOneWithoutCarRentApprovalInput
-  approveStatus: Prisma.ApprovalStatusCreateNestedOneWithoutCarRentInput
+  approvalStatus: Prisma.ApprovalStatusCreateNestedOneWithoutCarRentInput
 }
 
 export type CarRentApprovalUncheckedCreateWithoutUsersInput = {
@@ -701,7 +701,7 @@ export type CarRentApprovalCreateWithoutCarsInput = {
   price: number
   rentAt?: Date | string
   users: Prisma.UsersCreateNestedOneWithoutCarRentApprovalInput
-  approveStatus: Prisma.ApprovalStatusCreateNestedOneWithoutCarRentInput
+  approvalStatus: Prisma.ApprovalStatusCreateNestedOneWithoutCarRentInput
 }
 
 export type CarRentApprovalUncheckedCreateWithoutCarsInput = {
@@ -742,7 +742,7 @@ export type CarRentApprovalUpdateManyWithWhereWithoutCarsInput = {
   data: Prisma.XOR<Prisma.CarRentApprovalUpdateManyMutationInput, Prisma.CarRentApprovalUncheckedUpdateManyWithoutCarsInput>
 }
 
-export type CarRentApprovalCreateWithoutApproveStatusInput = {
+export type CarRentApprovalCreateWithoutApprovalStatusInput = {
   startDate: Date | string
   endDate: Date | string
   hour: number
@@ -753,7 +753,7 @@ export type CarRentApprovalCreateWithoutApproveStatusInput = {
   users: Prisma.UsersCreateNestedOneWithoutCarRentApprovalInput
 }
 
-export type CarRentApprovalUncheckedCreateWithoutApproveStatusInput = {
+export type CarRentApprovalUncheckedCreateWithoutApprovalStatusInput = {
   id?: number
   carId: number
   userId: number
@@ -765,30 +765,30 @@ export type CarRentApprovalUncheckedCreateWithoutApproveStatusInput = {
   rentAt?: Date | string
 }
 
-export type CarRentApprovalCreateOrConnectWithoutApproveStatusInput = {
+export type CarRentApprovalCreateOrConnectWithoutApprovalStatusInput = {
   where: Prisma.CarRentApprovalWhereUniqueInput
-  create: Prisma.XOR<Prisma.CarRentApprovalCreateWithoutApproveStatusInput, Prisma.CarRentApprovalUncheckedCreateWithoutApproveStatusInput>
+  create: Prisma.XOR<Prisma.CarRentApprovalCreateWithoutApprovalStatusInput, Prisma.CarRentApprovalUncheckedCreateWithoutApprovalStatusInput>
 }
 
-export type CarRentApprovalCreateManyApproveStatusInputEnvelope = {
-  data: Prisma.CarRentApprovalCreateManyApproveStatusInput | Prisma.CarRentApprovalCreateManyApproveStatusInput[]
+export type CarRentApprovalCreateManyApprovalStatusInputEnvelope = {
+  data: Prisma.CarRentApprovalCreateManyApprovalStatusInput | Prisma.CarRentApprovalCreateManyApprovalStatusInput[]
   skipDuplicates?: boolean
 }
 
-export type CarRentApprovalUpsertWithWhereUniqueWithoutApproveStatusInput = {
+export type CarRentApprovalUpsertWithWhereUniqueWithoutApprovalStatusInput = {
   where: Prisma.CarRentApprovalWhereUniqueInput
-  update: Prisma.XOR<Prisma.CarRentApprovalUpdateWithoutApproveStatusInput, Prisma.CarRentApprovalUncheckedUpdateWithoutApproveStatusInput>
-  create: Prisma.XOR<Prisma.CarRentApprovalCreateWithoutApproveStatusInput, Prisma.CarRentApprovalUncheckedCreateWithoutApproveStatusInput>
+  update: Prisma.XOR<Prisma.CarRentApprovalUpdateWithoutApprovalStatusInput, Prisma.CarRentApprovalUncheckedUpdateWithoutApprovalStatusInput>
+  create: Prisma.XOR<Prisma.CarRentApprovalCreateWithoutApprovalStatusInput, Prisma.CarRentApprovalUncheckedCreateWithoutApprovalStatusInput>
 }
 
-export type CarRentApprovalUpdateWithWhereUniqueWithoutApproveStatusInput = {
+export type CarRentApprovalUpdateWithWhereUniqueWithoutApprovalStatusInput = {
   where: Prisma.CarRentApprovalWhereUniqueInput
-  data: Prisma.XOR<Prisma.CarRentApprovalUpdateWithoutApproveStatusInput, Prisma.CarRentApprovalUncheckedUpdateWithoutApproveStatusInput>
+  data: Prisma.XOR<Prisma.CarRentApprovalUpdateWithoutApprovalStatusInput, Prisma.CarRentApprovalUncheckedUpdateWithoutApprovalStatusInput>
 }
 
-export type CarRentApprovalUpdateManyWithWhereWithoutApproveStatusInput = {
+export type CarRentApprovalUpdateManyWithWhereWithoutApprovalStatusInput = {
   where: Prisma.CarRentApprovalScalarWhereInput
-  data: Prisma.XOR<Prisma.CarRentApprovalUpdateManyMutationInput, Prisma.CarRentApprovalUncheckedUpdateManyWithoutApproveStatusInput>
+  data: Prisma.XOR<Prisma.CarRentApprovalUpdateManyMutationInput, Prisma.CarRentApprovalUncheckedUpdateManyWithoutApprovalStatusInput>
 }
 
 export type CarRentApprovalCreateManyUsersInput = {
@@ -811,7 +811,7 @@ export type CarRentApprovalUpdateWithoutUsersInput = {
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   rentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   cars?: Prisma.CarsUpdateOneRequiredWithoutCarRentApprovalNestedInput
-  approveStatus?: Prisma.ApprovalStatusUpdateOneRequiredWithoutCarRentNestedInput
+  approvalStatus?: Prisma.ApprovalStatusUpdateOneRequiredWithoutCarRentNestedInput
 }
 
 export type CarRentApprovalUncheckedUpdateWithoutUsersInput = {
@@ -858,7 +858,7 @@ export type CarRentApprovalUpdateWithoutCarsInput = {
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   rentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UsersUpdateOneRequiredWithoutCarRentApprovalNestedInput
-  approveStatus?: Prisma.ApprovalStatusUpdateOneRequiredWithoutCarRentNestedInput
+  approvalStatus?: Prisma.ApprovalStatusUpdateOneRequiredWithoutCarRentNestedInput
 }
 
 export type CarRentApprovalUncheckedUpdateWithoutCarsInput = {
@@ -885,7 +885,7 @@ export type CarRentApprovalUncheckedUpdateManyWithoutCarsInput = {
   approvalStatusId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
-export type CarRentApprovalCreateManyApproveStatusInput = {
+export type CarRentApprovalCreateManyApprovalStatusInput = {
   id?: number
   carId: number
   userId: number
@@ -897,7 +897,7 @@ export type CarRentApprovalCreateManyApproveStatusInput = {
   rentAt?: Date | string
 }
 
-export type CarRentApprovalUpdateWithoutApproveStatusInput = {
+export type CarRentApprovalUpdateWithoutApprovalStatusInput = {
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   hour?: Prisma.IntFieldUpdateOperationsInput | number
@@ -908,7 +908,7 @@ export type CarRentApprovalUpdateWithoutApproveStatusInput = {
   users?: Prisma.UsersUpdateOneRequiredWithoutCarRentApprovalNestedInput
 }
 
-export type CarRentApprovalUncheckedUpdateWithoutApproveStatusInput = {
+export type CarRentApprovalUncheckedUpdateWithoutApprovalStatusInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   carId?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
@@ -920,7 +920,7 @@ export type CarRentApprovalUncheckedUpdateWithoutApproveStatusInput = {
   rentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type CarRentApprovalUncheckedUpdateManyWithoutApproveStatusInput = {
+export type CarRentApprovalUncheckedUpdateManyWithoutApprovalStatusInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   carId?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
@@ -947,7 +947,7 @@ export type CarRentApprovalSelect<ExtArgs extends runtime.Types.Extensions.Inter
   approvalStatusId?: boolean
   cars?: boolean | Prisma.CarsDefaultArgs<ExtArgs>
   users?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
-  approveStatus?: boolean | Prisma.ApprovalStatusDefaultArgs<ExtArgs>
+  approvalStatus?: boolean | Prisma.ApprovalStatusDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["carRentApproval"]>
 
 export type CarRentApprovalSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -963,7 +963,7 @@ export type CarRentApprovalSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   approvalStatusId?: boolean
   cars?: boolean | Prisma.CarsDefaultArgs<ExtArgs>
   users?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
-  approveStatus?: boolean | Prisma.ApprovalStatusDefaultArgs<ExtArgs>
+  approvalStatus?: boolean | Prisma.ApprovalStatusDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["carRentApproval"]>
 
 export type CarRentApprovalSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -979,7 +979,7 @@ export type CarRentApprovalSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   approvalStatusId?: boolean
   cars?: boolean | Prisma.CarsDefaultArgs<ExtArgs>
   users?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
-  approveStatus?: boolean | Prisma.ApprovalStatusDefaultArgs<ExtArgs>
+  approvalStatus?: boolean | Prisma.ApprovalStatusDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["carRentApproval"]>
 
 export type CarRentApprovalSelectScalar = {
@@ -999,17 +999,17 @@ export type CarRentApprovalOmit<ExtArgs extends runtime.Types.Extensions.Interna
 export type CarRentApprovalInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   cars?: boolean | Prisma.CarsDefaultArgs<ExtArgs>
   users?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
-  approveStatus?: boolean | Prisma.ApprovalStatusDefaultArgs<ExtArgs>
+  approvalStatus?: boolean | Prisma.ApprovalStatusDefaultArgs<ExtArgs>
 }
 export type CarRentApprovalIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   cars?: boolean | Prisma.CarsDefaultArgs<ExtArgs>
   users?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
-  approveStatus?: boolean | Prisma.ApprovalStatusDefaultArgs<ExtArgs>
+  approvalStatus?: boolean | Prisma.ApprovalStatusDefaultArgs<ExtArgs>
 }
 export type CarRentApprovalIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   cars?: boolean | Prisma.CarsDefaultArgs<ExtArgs>
   users?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
-  approveStatus?: boolean | Prisma.ApprovalStatusDefaultArgs<ExtArgs>
+  approvalStatus?: boolean | Prisma.ApprovalStatusDefaultArgs<ExtArgs>
 }
 
 export type $CarRentApprovalPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1017,7 +1017,7 @@ export type $CarRentApprovalPayload<ExtArgs extends runtime.Types.Extensions.Int
   objects: {
     cars: Prisma.$CarsPayload<ExtArgs>
     users: Prisma.$UsersPayload<ExtArgs>
-    approveStatus: Prisma.$ApprovalStatusPayload<ExtArgs>
+    approvalStatus: Prisma.$ApprovalStatusPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1426,7 +1426,7 @@ export interface Prisma__CarRentApprovalClient<T, Null = never, ExtArgs extends 
   readonly [Symbol.toStringTag]: "PrismaPromise"
   cars<T extends Prisma.CarsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CarsDefaultArgs<ExtArgs>>): Prisma.Prisma__CarsClient<runtime.Types.Result.GetResult<Prisma.$CarsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   users<T extends Prisma.UsersDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UsersDefaultArgs<ExtArgs>>): Prisma.Prisma__UsersClient<runtime.Types.Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  approveStatus<T extends Prisma.ApprovalStatusDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ApprovalStatusDefaultArgs<ExtArgs>>): Prisma.Prisma__ApprovalStatusClient<runtime.Types.Result.GetResult<Prisma.$ApprovalStatusPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  approvalStatus<T extends Prisma.ApprovalStatusDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ApprovalStatusDefaultArgs<ExtArgs>>): Prisma.Prisma__ApprovalStatusClient<runtime.Types.Result.GetResult<Prisma.$ApprovalStatusPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.

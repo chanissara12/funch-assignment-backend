@@ -10,8 +10,6 @@ export class UsersController {
 
   @Post('/register')
   async register(@Req() req: Request, @Res({ passthrough: true }) res: Response) {
-    console.log(req.user);
-    
     const { access_token } = await this.usersService.register(req.body);
 
     res.cookie('access_token', access_token, {

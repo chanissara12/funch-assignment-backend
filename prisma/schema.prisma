@@ -53,7 +53,7 @@ model CarRentApproval {
 
   cars Cars @relation(fields: [carId], references: [id])
   users Users @relation(fields: [userId], references: [id])
-  approveStatus ApprovalStatus @relation(fields: [approvalStatusId], references: [id])
+  approvalStatus ApprovalStatus @relation(fields: [approvalStatusId], references: [id])
 }
 
 model Countries {

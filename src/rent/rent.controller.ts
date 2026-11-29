@@ -15,10 +15,15 @@ export class RentController {
   findAll() {
     return this.rentService.findAll();
   }
-
+  
   @Get('status')
   findAllStatus() {
     return this.rentService.findAllStatus();
+  }
+
+  @Get(':id')
+  findUserRentApproval(@Param('id', ParseIntPipe) id: number) {
+    return this.rentService.findUserRentApproval(id);
   }
 
   @Patch('status')
