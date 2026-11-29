@@ -3,17 +3,23 @@ import { PrismaService } from '../prisma/prisma.service.js';
 import { Prisma } from '../generated/prisma/client.js';
 import { PasswordHasher } from '@nestjs/authentication';
 import { ChangeRoleDto } from './dtos/users.dto.js';
+import { JwtService } from '@nestjs/jwt';
 
 @Injectable()
 export class UsersService {
   constructor(
     private readonly prisma: PrismaService,
-    private readonly passwordHasher: PasswordHasher
+    private readonly passwordHasher: PasswordHasher,
+    private readonly jwtService: JwtService
   ) { }
 
-  async create(data: Prisma.UsersCreateInput) {
+  async register(data: Prisma.UsersCreateInput) {
     data.password = await this.passwordHasher.hash(data.password)
-    return this.prisma.users.create({ data })
+    const user = await this.prisma.users.create({ data })
+    const payload = { email: user.email, sub: user.id, name: user.name, role: user.role };
+    return {
+      access_token: this.jwtService.sign(payload)
+    }
   }
 
   findAll() {
