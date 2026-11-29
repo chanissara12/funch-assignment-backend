@@ -78,17 +78,6 @@ export class RentService {
     }
   }
 
-  async changeApprovalStatus(changeStatusDto: ChangeStatusDto) {
-    const data = await this.prisma.carRentApproval.findUnique({ where: { id: changeStatusDto.id } })
-    if (data == null) {
-      return "Data not found"
-    }
-
-    await this.prisma.carRentApproval.update({ data: { approvalStatusId: changeStatusDto.status }, where: { id: changeStatusDto.id } })
-
-    return { message: "Change Status Success" }
-  }
-
   async findAll() {
     return await this.prisma.carRentApproval.findMany({
       include: {
@@ -102,7 +91,7 @@ export class RentService {
             id: true,
             name: true
           }
-        }, approveStatus: true
+        }, approvalStatus: true
       },
       orderBy: {
         id: 'asc'
@@ -110,8 +99,27 @@ export class RentService {
     });
   }
 
+  async findUserRentApproval(id: number) {
+    return await this.prisma.carRentApproval.findMany({
+      where: { userId: id },
+      include: { users: true, cars: true, approvalStatus: true }
+    });
+  }
+
   async findAllStatus() {
-    return await this.prisma.approvalStatus.findMany();
+    const status = await this.prisma.approvalStatus.findMany()
+    return status;
+  }
+
+  async changeApprovalStatus(changeStatusDto: ChangeStatusDto) {
+    const data = await this.prisma.carRentApproval.findUnique({ where: { id: changeStatusDto.id } })
+    if (data == null) {
+      return "Data not found"
+    }
+
+    await this.prisma.carRentApproval.update({ data: { approvalStatusId: changeStatusDto.status }, where: { id: changeStatusDto.id } })
+
+    return { message: "Change Status Success" }
   }
 
   async remove(where: Prisma.CarRentApprovalWhereUniqueInput): Promise<CarRentApproval> {
