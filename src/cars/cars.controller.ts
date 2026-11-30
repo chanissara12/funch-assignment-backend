@@ -1,21 +1,36 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, ParseIntPipe } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, ParseIntPipe, Query, UseInterceptors, UploadedFile } from '@nestjs/common';
 import { CarsService } from './cars.service.js';
 import { Prisma } from '../generated/prisma/client.js';
 import { Public } from '@nestjs/authentication';
+import type { CreateCarDto, UpdateCarDto } from './dto/cars.dto.js';
+import { FileInterceptor } from '@nestjs/platform-express';
 
 @Controller('cars')
 export class CarsController {
-  constructor(private readonly carsService: CarsService) {}
-
-  @Public()
+  constructor(private readonly carsService: CarsService) { }
   @Post()
-  create(@Body() data: Prisma.CarsCreateInput) {
-    return this.carsService.create(data);
+  @UseInterceptors(FileInterceptor('img'))
+  create(
+    @Body('car') car: string,
+    @UploadedFile() img: Express.Multer.File,
+  ) {
+    const carData: CreateCarDto = JSON.parse(car)
+    return this.carsService.create(carData, img)
+  }
+  
+  @Get()
+  findAll(@Query('brandId') brandId?: string, @Query('countryId') countryId?: string) {
+    return this.carsService.findAll({ brandId, countryId });
   }
 
-  @Get()
-  findAll() {
-    return this.carsService.findAll();
+  @Get('/brand')
+  findAllBrand() {
+    return this.carsService.findAllBrand();
+  }
+
+  @Get('/country')
+  findAllCountry() {
+    return this.carsService.findAllCountry();
   }
 
   @Get(':id')
@@ -23,9 +38,14 @@ export class CarsController {
     return this.carsService.findOne({ id });
   }
 
-  @Patch(':id')
-  update(@Param('id', ParseIntPipe) id: number, @Body() data: Prisma.CarsUpdateInput) {
-    return this.carsService.update({ id }, data);
+  @Patch()
+  @UseInterceptors(FileInterceptor('img'))
+  update(
+    @Body('car') car: string,
+    @UploadedFile() img?: Express.Multer.File,
+  ) {
+    const carData: UpdateCarDto = JSON.parse(car)
+    return this.carsService.update(carData, img);
   }
 
   @Delete(':id')
