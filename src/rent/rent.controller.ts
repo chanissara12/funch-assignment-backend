@@ -21,13 +21,23 @@ export class RentController {
     return this.rentService.findAllStatus();
   }
 
+  @Get('brand-count')
+  getBrandCount() {
+    return this.rentService.getBrandCount();
+  }
+
+  @Get('country-count')
+  getCountryCount() {
+    return this.rentService.getCountryCount();
+  }
+
   @Get(':id')
   findUserRentApproval(@Param('id', ParseIntPipe) id: number) {
     return this.rentService.findUserRentApproval(id);
   }
 
   @Patch('status')
-  changApprovalStatus(@Body() changeStatusDto: ChangeStatusDto) {
+  changeApprovalStatus(@Body() changeStatusDto: ChangeStatusDto) {
     return this.rentService.changeApprovalStatus(changeStatusDto);
   }
 

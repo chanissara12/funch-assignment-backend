@@ -8,22 +8,28 @@ export class RentService {
   constructor(private readonly prisma: PrismaService) { }
 
   calDayAndHour(startDate: Date, endDate: Date) {
-    if (startDate != undefined && endDate != undefined) {
-      let startHour = startDate.getHours()
-      let endHour = endDate.getHours()
-      let days = endDate.getDate() - startDate.getDate()
-      let hours = Math.ceil(endHour - startHour)
-      if (startHour > endHour) {
-        days--
-        hours = Math.ceil((24 - startHour) + endHour)
+    if (startDate && endDate) {
+      const diffMs = endDate.getTime() - startDate.getTime()
+
+      if (diffMs <= 0) {
+        return { days: 0, hours: 0 }
       }
 
-      //เพิ่มวันถ้าเกิน 8 ชม / คืนรถเกิน 14.00 
-      if (hours > 8 || endHour > 14) {
+      // คำนวณระยะเวลาทั้งหมดเป็นชั่วโมง และปัดขึ้น
+      const totalHours = Math.ceil(diffMs / (1000 * 60 * 60))
+
+      let days = Math.floor(totalHours / 24)
+      let hours = totalHours % 24
+
+      const endHour = endDate.getHours()
+
+      // เพิ่มวันถ้าเกิน 8 ชม. / คืนรถเกิน 14.00
+      if ((hours > 8 || endHour >= 14) && hours !== 0) {
         days++
         hours = 0
       }
-      return { days: days, hours: hours }
+
+      return { days, hours }
     }
     return { days: 0, hours: 0 }
   }
@@ -109,6 +115,38 @@ export class RentService {
   async findAllStatus() {
     const status = await this.prisma.approvalStatus.findMany()
     return status;
+  }
+
+  async getBrandCount() {
+    const result = await this.prisma.$queryRaw`
+    SELECT
+      brn."name",
+      COUNT(*)::INTEGER AS count
+    FROM "CarRentApproval" cra
+    JOIN "Cars" c
+      ON cra."carId" = c.id
+      JOIN "Brands" brn
+      ON c."brandId" = brn."id"
+    GROUP BY brn."id", brn."name"
+  `;
+
+    return result;
+  }
+
+  async getCountryCount() {
+    const result = await this.prisma.$queryRaw`
+    SELECT
+      cou."name",
+      COUNT(*)::INTEGER AS count
+    FROM "CarRentApproval" cra
+    JOIN "Cars" c
+      ON cra."carId" = c.id
+      JOIN "Countries" cou
+      ON c."countryId" = cou."id"
+    GROUP BY cou."id", cou."name"
+  `;
+
+    return result;
   }
 
   async changeApprovalStatus(changeStatusDto: ChangeStatusDto) {
