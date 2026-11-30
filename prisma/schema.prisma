@@ -1,0 +1,85 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Users {
+  id Int @id @default(autoincrement())
+  name String
+  email String @unique
+  password String
+  role String @default("user")
+  
+  carRentApproval CarRentApproval[]
+  usersRole UsersRole @relation(fields: [role], references: [id])
+}
+
+model Cars {
+  id Int @id @default(autoincrement())
+  name String
+  perHourRentRate Float
+  perDayRentRate Float
+  imgSrc String
+  countryId String
+  brandId String
+  createAt DateTime @default(now())
+  updateAt DateTime?
+
+  carRentApproval CarRentApproval[]
+  countries Countries @relation(fields: [countryId], references: [id])
+  brands Brands @relation(fields: [brandId], references: [id])
+}
+
+model CarRentApproval {
+  id Int @id @default(autoincrement())
+  carId Int
+  userId Int
+  startDate DateTime
+  endDate DateTime
+  hour Int
+  day Int
+  price Float
+  rentAt DateTime @default(now())
+  approvalStatusId String
+
+  cars Cars @relation(fields: [carId], references: [id])
+  users Users @relation(fields: [userId], references: [id])
+  approvalStatus ApprovalStatus @relation(fields: [approvalStatusId], references: [id])
+}
+
+model Countries {
+  id String @id
+  name String
+
+  cars Cars[]
+}
+
+model Brands {
+  id String @id
+  name String
+
+  cars Cars[]
+}
+
+model ApprovalStatus {
+  id String @id
+  name String
+
+  carRent CarRentApproval[]
+}
+
+model UsersRole {
+  id String @id
+  name String
+
+  users Users[]
+}
