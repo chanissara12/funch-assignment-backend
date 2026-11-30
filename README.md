@@ -116,6 +116,12 @@ Run database migrations:
 npx prisma migrate dev
 ```
 
+Run seed data:
+
+```bash
+npx prisma db seed
+```
+
 ### 7. Run Backend
 
 Start the backend development server:
