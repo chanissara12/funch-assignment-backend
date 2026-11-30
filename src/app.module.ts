@@ -9,6 +9,9 @@ import { UsersModule } from './users/users.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { AuthenticationModule } from '@nestjs/authentication';
 import { RentModule } from './rent/rent.module.js';
+import { CloudinaryModule } from './cloudinary/cloudinary.module.js';
+import { ImageController } from './image/image.controller.js';
+import { ImageModule } from './image/image.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -32,9 +35,11 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     PrismaModule,
     UsersModule,
     AuthModule,
-    RentModule
+    RentModule,
+    CloudinaryModule,
+    ImageModule
   ],
-  controllers: [AppController],
+  controllers: [AppController, ImageController],
   providers: [AppService],
 })
 export class AppModule { }
