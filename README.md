@@ -160,6 +160,11 @@ The frontend will be available at:
 
 http://localhost:3000
 
+### 9. Admin User for testing
+
+username: admin@admin.com
+password: admin
+
 ## Docker Commands
 
 Stop containers:
