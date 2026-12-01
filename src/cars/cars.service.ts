@@ -14,7 +14,7 @@ export class CarsService {
 
       const result = await this.cloudinary.uploadFile(img)
 
-      this.prisma.cars.create({
+      return this.prisma.cars.create({
         data: {
           name: car.name,
           perHourRentRate: car.perHourRentRate,
@@ -29,7 +29,6 @@ export class CarsService {
         }
       })
 
-      return { message: "Create Car Success" }
     } catch (error) {
       throw error
     }
